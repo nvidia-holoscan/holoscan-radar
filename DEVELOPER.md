@@ -392,15 +392,18 @@ Useful escapes:
 
 | Flag | Effect |
 | --- | --- |
-| `--no-xvfb` | Skip the default `xvfb-run -a` wrapper |
+| `--no-xvfb` | Already supplied by the repository wrapper for tests, preserving the desktop display |
 | `--cmake-options OPT` | Append a CMake configure flag (repeatable) |
 | `--ctest-options OPT` | Append a raw ctest argument (repeatable) |
 | `--local` | Run natively in the current environment; omit it for host-invoked container execution |
 
-A note on `xvfb`: it satisfies the CLI's default wrapper, but Holoviz also
-needs a working Vulkan/display stack. The ordinary FMCW smoke presets keep
-visualization disabled; the separate visualization-enabled SISO check has
-completed under Xvfb in the pinned environment.
+The repository wrapper disables the CLI's outer Xvfb server. X11 transport tests
+start their own private Xvfb servers; native tests use the invoking desktop's
+`DISPLAY` and X11 authorization forwarded by the CLI. Native tests skip when
+that display is absent or cannot be opened, after requiring working CUDA.
+An accessible display with Vulkan presentation errors remains a failure.
+For native qualification, run from an authorized, unlocked desktop session and require
+all 28 native cases to execute without skips. See [GUI checks](tests/gui/README.md).
 
 ---
 
