@@ -45,4 +45,9 @@ if [[ -z "${cli}" ]]; then
     exit 127
 fi
 
+# X11 transport tests start private Xvfb servers themselves. Native tests must
+# inherit the caller's desktop instead of the CLI's dashboard-wide Xvfb.
+if [[ "${1:-}" == test ]]; then
+    exec "${cli}" "$@" --no-xvfb
+fi
 exec "${cli}" "$@"
