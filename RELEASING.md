@@ -67,12 +67,12 @@ Release managers publish the following build artifacts after validation.
 
 | Artifact | Package or filename | Distribution |
 | --- | --- | --- |
-| Source | `vX.Y.Z` tag | GitHub tag and GitHub Release |
-| Debian package | `holoscan-radar`, containing native libraries and development files | NVIDIA package repository when published |
-| Native TGZ archive | `holoscan-radar-linux-<arch>-X.Y.Z.tar.gz`; `<arch>` is `x86_64` or `sbsa` | GitHub Release asset |
+| Source | `vX.Y.Z` tag | GitHub tag and GitHub Release with release notes; no binary assets |
+| Debian packages | `holoscan-radar`, depending on `holoscan-radar-cuda-<N>`, `libholoscan-radar-dev-cuda-<N>` (development files), and `libholoscan-radar-cuda-<N>` (runtime libraries); 1.0.0 is package version `1.0.0.1.0-1` with CUDA 13 | CUDA network repository and the `holoscan-radar-local-repo-ubuntu2404-X.Y.Z_*.deb` local-repository installer, both on the [downloads page](https://developer.nvidia.com/holoscan-radar-downloads) |
+| Native archive | `holoscan_radar-linux-<arch>-<version>_cuda<N>-archive.tar.xz`; `<arch>` is `x86_64` or `sbsa`; 1.0.0 is `holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz` | NVIDIA redistributable download with checksums in `redistrib_X.Y.Z.json`, on the [downloads page](https://developer.nvidia.com/holoscan-radar-downloads) |
 | Python wheel | `holoscan-radar` | PyPI when published |
 
-The Debian package includes both native libraries and development files.
+Installing `holoscan-radar` pulls in the runtime libraries and development files.
 The wheel requires the matching HSDK 5/CUDA 13
 runtime and does not install the SDK as a Python dependency. See
 [package contents and consumption](pkg/holoscan-radar/README.md) and the
