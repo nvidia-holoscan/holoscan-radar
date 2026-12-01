@@ -426,15 +426,15 @@ produce different layouts.
 ## `pyproject.toml`
 
 `pyproject.toml` configures CLI tooling and CTest as well as
-[scikit-build-core](https://scikit-build-core.readthedocs.io/) wheel packaging.
-Key fields to update before publishing:
+[scikit-build-core](https://scikit-build-core.readthedocs.io/) wheel packaging
+for source and CI builds. No wheel is published. Key fields:
 
 | Field | Purpose |
 | --- | --- |
-| `[project].name` | PyPI package name — should match `metadata.json:module.binary_packages.pypi` |
+| `[project].name` | Wheel distribution name |
 | `[project].version` | Sync with `metadata.json:module.version` |
-| `[project].description` | Short description shown on PyPI |
-| `[project].authors` | Your name / organisation |
+| `[project].description` | Short package description |
+| `[project].authors` | Package authors |
 | `[tool.scikit-build].cmake.args` | Extra CMake flags passed during `pip install` |
 
 The FMCW provider uses the SDK's Python Core and Visualization packages and
