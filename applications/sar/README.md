@@ -55,7 +55,7 @@ failure. Each workflow owns independent HUD, counters, and replay support.
 SIGINT/SIGTERM cooperatively stop and join native execution before propagating
 `KeyboardInterrupt`. SDK calls release the GIL while running.
 
-For an installed wheel, set `HOLOHUB_DATA_DIR` at runtime when preset data lives
+For a source-built wheel, set `HOLOHUB_DATA_DIR` at runtime when preset data lives
 outside the build machine's data directory. For example, a preset input
 `sar/collection.cphd` resolves to `/datasets/radar/sar/collection.cphd` with
 `HOLOHUB_DATA_DIR=/datasets/radar`. The wheel does not include CPHD collections.

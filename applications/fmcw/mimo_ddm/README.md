@@ -83,7 +83,8 @@ From the repository root, the host CLI builds and runs the colocated
 ./holoscan-radar run mimo_ddm smoke --language python
 ```
 
-After building or installing the Python wheel, call the graph directly:
+After building and installing the Python wheel from source, call the graph
+directly:
 
 ```python
 from holoscan.radar.applications.mimo_ddm import build_graph

@@ -72,7 +72,7 @@ uv sync
 
 The project pins the CLI to NVIDIA's package index for uv. `uv sync` installs
 only these development tools; it does not compile the radar wheel. The groups
-are not part of the published wheel. With pip 25.1+, the equivalent setup is:
+are not wheel dependencies. With pip 25.1+, the equivalent setup is:
 
 ```bash
 python3.12 -m venv .venv
