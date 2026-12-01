@@ -163,7 +163,7 @@ directory to `LD_LIBRARY_PATH`:
 mkdir -p "$HOME/radar" && tar -xJf holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz -C "$HOME/radar"
 RADAR_ROOT="$HOME/radar/holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive"
 cmake -S . -B build -DCMAKE_PREFIX_PATH="$RADAR_ROOT"
-export LD_LIBRARY_PATH="$RADAR_ROOT/lib:$LD_LIBRARY_PATH"
+export LD_LIBRARY_PATH="$RADAR_ROOT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 ```
 
 The archive also contains `deb/` and `rpm/` copies of the CMake package files
