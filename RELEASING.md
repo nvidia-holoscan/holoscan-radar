@@ -72,8 +72,8 @@ Release managers publish the following build artifacts after validation.
 | Native TGZ archive | `holoscan-radar-linux-<arch>-X.Y.Z.tar.gz`; `<arch>` is `x86_64` or `sbsa` | GitHub Release asset |
 
 The Debian package includes both native libraries and development files. No
-Python wheel is published; build one from source with the
-[Python provider guide](DEVELOPER.md#python-provider). See
+Python wheel is published; build one from source as described in
+[`pyproject.toml`](DEVELOPER.md#pyprojecttoml). See
 [package contents and consumption](pkg/holoscan-radar/README.md).
 
 ## Roles
