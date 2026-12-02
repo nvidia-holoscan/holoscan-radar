@@ -20,7 +20,15 @@ CTEST = os.environ.get("RADAR_CTEST_BIN", "ctest")
 
 
 class ContainerCTestContract(unittest.TestCase):
-    def run_dashboard(self, extra_args=(), *, empty=False, fail_configure=False, fail_test=False):
+    def run_dashboard(
+        self,
+        extra_args=(),
+        *,
+        empty=False,
+        fail_configure=False,
+        fail_test=False,
+        require_python=False,
+    ):
         with tempfile.TemporaryDirectory(prefix="radar-ctest-contract-") as directory:
             root = Path(directory)
             (root / "ci").mkdir()
@@ -31,6 +39,14 @@ class ContainerCTestContract(unittest.TestCase):
                 "enable_testing()",
                 'option(HOLOSCAN_RADAR_TEST_PACKAGING "Artifact coverage fixture" OFF)',
             ]
+            if require_python:
+                cmake.extend(
+                    [
+                        'if(NOT CMAKE_PREFIX_PATH STREQUAL "/usr" OR NOT HOLOSCAN_RADAR_BUILD_PYTHON)',
+                        '  message(FATAL_ERROR "Python CI configure options were not forwarded")',
+                        "endif()",
+                    ]
+                )
             if fail_configure:
                 cmake.append('message(FATAL_ERROR "fixture configure failure")')
             elif not empty:
@@ -81,6 +97,16 @@ class ContainerCTestContract(unittest.TestCase):
             self.assertEqual(ET.fromstring(report).attrib["BuildName"], "radar-linux-main-5x")
         self.assertIn("CTest coverage: 5 tests", result.stdout)
         self.assertIn("-j2", result.stdout)
+
+    def test_python_provider_configure_options(self):
+        result, _, names = self.run_dashboard(
+            ("-DCONFIGURE_OPTIONS=-DCMAKE_PREFIX_PATH=/usr;-DHOLOSCAN_RADAR_BUILD_PYTHON=ON",),
+            require_python=True,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertEqual(
+            set(names), {"unit", "statistical", "integration", "arbitrary", "packaging"}
+        )
 
     def test_packaging_coverage_can_be_disabled_explicitly(self):
         result, _, names = self.run_dashboard(
