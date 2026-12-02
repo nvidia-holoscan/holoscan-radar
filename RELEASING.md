@@ -33,8 +33,7 @@ Before building release artifacts, synchronize:
 
 - `CMakeLists.txt`: `project(... VERSION X.Y.Z)`;
 - `pyproject.toml`: `[project].version`;
-- `metadata.json`: `module.version`; and
-- `uv.lock`: refresh with `uv lock` after changing the Python project version.
+- `metadata.json`: `module.version`.
 
 Update versioned package examples at the same time. Dependency versions,
 wire-schema versions, and historical changelog entries have their own meaning
