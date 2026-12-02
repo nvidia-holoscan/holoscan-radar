@@ -15,7 +15,8 @@ library directory, matching the Holoscan SDK 5 Debian packages:
 
 `<triplet>` is the target's multiarch name, such as `x86_64-linux-gnu` or
 `aarch64-linux-gnu`. This applies to a plain `cmake --install`, the DEB, and
-the TGZ, whose entries keep the `usr/...` install paths. CMake selects the
+a locally built TGZ, whose entries keep the `usr/...` install paths. The
+[published archive](#published-archive) uses a different layout. CMake selects the
 library directory with `GNUInstallDirs`; pass `-DCMAKE_INSTALL_PREFIX` or
 `-DCMAKE_INSTALL_LIBDIR` at configure time to choose a different layout, and
 packages follow the configured prefix. Wheels keep their own layout.
@@ -133,7 +134,7 @@ SDK and CUDA toolkit. On Debian/Ubuntu:
 sudo apt-get install libtinyxml2-10   # libtinyxml2-dev for static builds
 ```
 
-The TGZ archive, for example `holoscan-radar-linux-x86_64-1.1.0.tar.gz` (`sbsa`
+A locally built TGZ archive, for example `holoscan-radar-linux-x86_64-1.1.0.tar.gz` (`sbsa`
 on Arm), is a raw install tree of the packaged files. It has no top-level
 directory and keeps the DEB's `usr` prefix and multiarch `lib/<triplet>`
 directory. To build against it without installing the DEB, extract it and point
@@ -144,3 +145,28 @@ directory. To build against it without installing the DEB, extract it and point
 mkdir -p "$HOME/radar" && tar -xzf holoscan-radar-linux-x86_64-1.1.0.tar.gz -C "$HOME/radar"
 cmake -S . -B build -DCMAKE_PREFIX_PATH="$HOME/radar/usr"
 ```
+
+### Published archive
+
+The release archives on the
+[downloads page](https://developer.nvidia.com/holoscan-radar-downloads) use a
+different layout. For 1.0.0 the archive is
+`holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz` (`linux-sbsa` on
+Arm). It is xz-compressed and extracts into a top-level
+`holoscan_radar-linux-<arch>-1.0.0.1.0_cuda13-archive/` directory containing
+`include/`, a flat `lib/` directory with the libraries and
+`lib/cmake/holoscan-radar`, `LICENSE`, and `NOTICE`. The prerequisites above
+apply. Point `CMAKE_PREFIX_PATH` at the top-level directory and add its `lib/`
+directory to `LD_LIBRARY_PATH`:
+
+```bash
+mkdir -p "$HOME/radar" && tar -xJf holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz -C "$HOME/radar"
+RADAR_ROOT="$HOME/radar/holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive"
+cmake -S . -B build -DCMAKE_PREFIX_PATH="$RADAR_ROOT"
+export LD_LIBRARY_PATH="$RADAR_ROOT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+```
+
+The archive also contains `deb/` and `rpm/` copies of the CMake package files
+that reference system `/usr` paths; use `lib/cmake/holoscan-radar` for an
+extracted archive. SHA-256 checksums are listed in
+[`redistrib_1.0.0.json`](https://developer.download.nvidia.com/compute/holoscan-radar/redist/redistrib_1.0.0.json).
