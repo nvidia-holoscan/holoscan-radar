@@ -71,7 +71,8 @@ From the repository root, the host CLI builds and runs the colocated
 ./holoscan-radar run dense_beamforming smoke --language python
 ```
 
-After building or installing the Python wheel, call the graph directly:
+After building and installing the Python wheel from source, call the graph
+directly:
 
 ```python
 from holoscan.radar.applications.dense_beamforming import build_graph
