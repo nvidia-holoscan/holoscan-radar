@@ -13,7 +13,7 @@ Report it through one of the following channels:
 
 Please include:
 
-- Product name (**Holoscan Radar**), version or branch (see `pyproject.toml` / CMake `project(... VERSION ...)` when reporting from source), and how it was obtained (e.g., built from source, wheel, or container).
+- Product name (**Holoscan Radar**), version or branch (see `pyproject.toml` / CMake `project(... VERSION ...)` when reporting from source), and how it was obtained (e.g., built from source, DEB/TGZ package, or container).
 - Type of vulnerability (e.g., memory corruption, unsafe defaults, logic flaw).
 - Step-by-step reproduction instructions.
 - Proof-of-concept code or minimal reproducer, if available.
@@ -31,7 +31,7 @@ Detailed reports help NVIDIA PSIRT validate severity, develop fixes, and publish
 Basis: origin remote is github.com; confirmed as publicly readable; SECURITY.md written to public-safe detail.
 
 **Service Exposure Classification:** External / Regulated (high confidence).
-Basis: externally distributed Apache-2.0 Holoscan module with customer/partner-facing operator APIs and packaging (CMake / Python wheel); no in-repo network service, but intended for redistributable use in Holoscan deployments.
+Basis: externally distributed Apache-2.0 Holoscan module with customer/partner-facing operator APIs and packaging (CMake, DEB, TGZ); no in-repo network service, but intended for redistributable use in Holoscan deployments.
 
 **Primary security responsibilities:**
 
