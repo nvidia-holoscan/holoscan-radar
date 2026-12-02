@@ -27,7 +27,7 @@ class ContainerCTestContract(unittest.TestCase):
         empty=False,
         fail_configure=False,
         fail_test=False,
-        require_python=False,
+        expect_python=None,
     ):
         with tempfile.TemporaryDirectory(prefix="radar-ctest-contract-") as directory:
             root = Path(directory)
@@ -39,10 +39,11 @@ class ContainerCTestContract(unittest.TestCase):
                 "enable_testing()",
                 'option(HOLOSCAN_RADAR_TEST_PACKAGING "Artifact coverage fixture" OFF)',
             ]
-            if require_python:
+            if expect_python is not None:
+                python_mismatch = ("NOT " if expect_python else "") + "HOLOSCAN_RADAR_BUILD_PYTHON"
                 cmake.extend(
                     [
-                        'if(NOT CMAKE_PREFIX_PATH STREQUAL "/usr" OR NOT HOLOSCAN_RADAR_BUILD_PYTHON)',
+                        f'if(NOT CMAKE_PREFIX_PATH STREQUAL "/usr" OR {python_mismatch})',
                         '  message(FATAL_ERROR "Python CI configure options were not forwarded")',
                         "endif()",
                     ]
@@ -99,14 +100,19 @@ class ContainerCTestContract(unittest.TestCase):
         self.assertIn("-j2", result.stdout)
 
     def test_python_provider_configure_options(self):
-        result, _, names = self.run_dashboard(
-            ("-DCONFIGURE_OPTIONS=-DCMAKE_PREFIX_PATH=/usr;-DHOLOSCAN_RADAR_BUILD_PYTHON=ON",),
-            require_python=True,
-        )
-        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-        self.assertEqual(
-            set(names), {"unit", "statistical", "integration", "arbitrary", "packaging"}
-        )
+        for value, expected in (("ON", True), ("OFF", False)):
+            with self.subTest(python=value):
+                result, _, names = self.run_dashboard(
+                    (
+                        "-DCONFIGURE_OPTIONS=-DCMAKE_PREFIX_PATH=/usr;"
+                        f"-DHOLOSCAN_RADAR_BUILD_PYTHON={value}",
+                    ),
+                    expect_python=expected,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(
+                    set(names), {"unit", "statistical", "integration", "arbitrary", "packaging"}
+                )
 
     def test_packaging_coverage_can_be_disabled_explicitly(self):
         result, _, names = self.run_dashboard(
