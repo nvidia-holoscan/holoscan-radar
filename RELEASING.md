@@ -35,8 +35,7 @@ Before building release artifacts, synchronize:
 - `CMakeLists.txt`: `project(... VERSION X.Y.Z)`;
 - `pyproject.toml`: `[project].version`;
 - `metadata.json`: `module.version`;
-- each operator/application manifest's current `version`; and
-- `uv.lock`: refresh with `uv lock` after changing the Python project version.
+- each operator/application manifest's current `version`.
 
 Update versioned package examples at the same time. Dependency versions,
 wire-schema versions, and historical changelog entries have their own meaning
@@ -67,12 +66,12 @@ Release managers publish the following build artifacts after validation.
 
 | Artifact | Package or filename | Distribution |
 | --- | --- | --- |
-| Source | `vX.Y.Z` tag | GitHub tag and GitHub Release |
-| Debian package | `holoscan-radar`, containing native libraries and development files | NVIDIA package repository when published |
-| Native TGZ archive | `holoscan-radar-linux-<arch>-X.Y.Z.tar.gz`; `<arch>` is `x86_64` or `sbsa` | GitHub Release asset |
+| Source | `vX.Y.Z` tag | GitHub tag and GitHub Release with release notes; no binary assets |
+| Debian packages | `holoscan-radar`, which depends on `holoscan-radar-cuda-<N>`, which depends on `libholoscan-radar-dev-cuda-<N>` (development files), which depends on `libholoscan-radar-cuda-<N>` (runtime libraries); 1.0.0 is package version `1.0.0.1.0-1` with CUDA 13 | CUDA network repository and the `holoscan-radar-local-repo-ubuntu2404-X.Y.Z_*.deb` local-repository installer, both on the [downloads page](https://developer.nvidia.com/holoscan-radar-downloads) |
+| Native archive | `holoscan_radar-linux-<arch>-<version>_cuda<N>-archive.tar.xz`; `<arch>` is `x86_64` or `sbsa`; 1.0.0 is `holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz` | NVIDIA redistributable download with checksums in `redistrib_X.Y.Z.json`, on the [downloads page](https://developer.nvidia.com/holoscan-radar-downloads) |
 
-The Debian package includes both native libraries and development files. No
-Python wheel is published; build one from source as described in
+Installing `holoscan-radar` pulls in the runtime libraries and development files.
+No Python wheel is published; build one from source as described in
 [`pyproject.toml`](DEVELOPER.md#pyprojecttoml). See
 [package contents and consumption](pkg/holoscan-radar/README.md).
 
