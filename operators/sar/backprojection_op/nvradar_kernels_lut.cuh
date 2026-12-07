@@ -1,12 +1,9 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 //
-// Copied from NVRadar backprojection CUDA kernels
-// (modules/edge/python/nvradar/edge/operators/backprojection_image_formation/bp_kernels.py)
-// at SHA 37c1cb29355bcfe256ae728f51dd47071847d949. OSRB relicensing of the
-// copies is recorded in this operator's README.md. Phase-LUT family
-// only. Do not copy backprojection_kernel (legacy float bin/w). Do not
-// share a phase LUT with MatX — the fills differ.
+// Derived from NVIDIA NVRadar backprojection CUDA kernels. Phase-LUT
+// family only. Do not copy backprojection_kernel (legacy float bin/w).
+// Do not share a phase LUT with MatX — the fills differ.
 
 #pragma once
 

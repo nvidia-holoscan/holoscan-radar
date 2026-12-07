@@ -1,12 +1,12 @@
 # Agent instructions — holoscan-radar
 
-GPU radar operators use C++/CUDA, MatX, and HSDK 5 Graph/Tensor APIs. A CUDA-capable NVIDIA GPU is required for operators, applications and C++ tests. Do not add CPU fallbacks, no-GPU skips, or GPU-optional modes. Use SDK `main-5x` source for undocumented HSDK 5 APIs; never infer them from HSDK 4.
+GPU radar operators use C++/CUDA, MatX, and HSDK 5 Graph/Tensor APIs. A CUDA-capable NVIDIA GPU is required for operators, applications and C++ tests. Do not add CPU fallbacks, no-GPU skips, or GPU-optional modes. Use HSDK 5 headers and source for undocumented APIs; never infer them from HSDK 4.
 
 ## Authority and scope
 
 Public headers and parameter/wire schemas own declarations, types and defaults. Operator READMEs own behavior and compact port/parameter tables. Read [architecture](docs/ARCHITECTURE.md), [workflows](docs/WORKFLOWS.md), [testing requirements](docs/TESTING.md), and the relevant owner README before nontrivial changes. Application READMEs own runnable graphs and presets. [DEVELOPER.md](DEVELOPER.md) owns setup, implementation, build, lint and packaging guidance.
 
-Preserve plain-tensor data ports, the bounded shared descriptor set, compile-time precision, named axes, constructor-captured tensor-pool bounds, per-tick Exact/SafeDefault live overrides, causal publication order, and explicit angle conventions. Public interface/behavior changes require synchronized declarations, schemas, README contracts and tests; identify them explicitly for review. Surface unresolved product questions instead of silently selecting behavior. Deferred work remains on [Jira board 41309](https://jirasw.nvidia.com/secure/RapidBoard.jspa?rapidView=41309); owner READMEs preserve relevant limitations. No status-file claim workflow is required.
+Preserve plain-tensor data ports, the bounded shared descriptor set, compile-time precision, named axes, constructor-captured tensor-pool bounds, per-tick Exact/SafeDefault live overrides, causal publication order, and explicit angle conventions. Public interface/behavior changes require synchronized declarations, schemas, README contracts and tests; identify them explicitly for review. Surface unresolved product questions instead of silently selecting behavior. Owner READMEs preserve relevant limitations. No status-file claim workflow is required.
 
 Scope is FMCW SISO/SIMO/MIMO-TDM/MIMO-DDM and implemented SAR formation. Do not add Pulse-Doppler/PVA, FDM or PMCW; CDM/BPM and later SAR capabilities remain deferred. Fern integration is deferred.
 

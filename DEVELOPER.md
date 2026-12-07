@@ -315,7 +315,7 @@ repository's default workflow permissions. Ordinary PR lint workflows keep
 their own triggers.
 
 Blossom validates the workflow on the repository's default branch against its
-supported templates before starting the scan or Jenkins build. Keep the scan
+supported templates before starting the scan or GPU build. Keep the scan
 job's condition, permissions, and checkout settings aligned with a supported
 template; additional restrictions can fail this check. The checkout and scanner
 actions remain pinned to immutable revisions. A workflow repair must reach the
@@ -505,16 +505,14 @@ For TGZ archives, install it yourself; see the
 ## SDK development image
 
 Holoscan Radar builds against the public HSDK 5 GA image
-`nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13`. This replaces the
-pre-release staging image; access to `nvstaging` is no longer required.
+`nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13`.
 
 The image was verified on an NVIDIA GB10 host as Linux `arm64` with digest
 `sha256:faa23a3a2479697fd64babcb27d28cf97f21d5da54d65c92225f8a9b0d99264a`.
 Its CMake package is at `/usr/lib/cmake/holoscan`, including the visualization
 and testing components.
 
-Use the SDK `main-5x` source branch when an API is not yet documented, but
-build against the GA image.
+Check the HSDK 5 headers when an API is not yet documented.
 
 ## Prepare the image
 

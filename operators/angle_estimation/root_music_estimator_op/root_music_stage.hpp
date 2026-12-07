@@ -4,7 +4,7 @@
 // Root-MUSIC GPU stage. Includes MatX/cuSolver and must only be included by a
 // CUDA translation unit. Polynomial roots come from the companion matrix via
 // cuSolverDnXgeev (one matrix per item on the operator stream). A fully
-// device-resident custom root solver is tracked by CLARAHOLOS-3399.
+// device-resident custom root solver is future work.
 
 #pragma once
 
@@ -319,8 +319,8 @@ __global__ void root_music_finite_companions_kernel(
   }
 }
 
-// One companion-matrix eigen-solve per item on the operator stream (see
-// CLARAHOLOS-3399). Configures/reuses the cuSolver
+// One companion-matrix eigen-solve per item on the operator stream.
+// Configures/reuses the cuSolver
 // workspace, runs cusolverDnXgeev per item, then downloads and checks the
 // per-item info codes (synchronizes `stream`). A per-item non-convergence
 // (info > 0) or a non-finite companion blanks that item's roots

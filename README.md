@@ -108,7 +108,6 @@ guide covers host-side lint.
 ## Project references
 
 - [`DEVELOPER.md`](DEVELOPER.md): build, test, lint, and contribution workflow
-- [Jira board 41309](https://jirasw.nvidia.com/secure/RapidBoard.jspa?rapidView=41309): deferred product, algorithm, performance, and tooling work
 - [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md): supported radar chains and port wiring
 - [`docs/TESTING.md`](docs/TESTING.md): test strategy and analytic ground truth
 

@@ -93,7 +93,7 @@ class ContainerCTestContract(unittest.TestCase):
 
     def test_explicit_dashboard_name_and_complete_default_selection(self):
         result, reports, names = self.run_dashboard(
-            ("-DRADAR_CDASH_BUILD_NAME:STRING=radar-linux-main-5x", "-DCTEST_BUILD_FLAGS=-j2")
+            ("-DRADAR_CDASH_BUILD_NAME:STRING=radar-linux-custom", "-DCTEST_BUILD_FLAGS=-j2")
         )
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertEqual(
@@ -101,7 +101,7 @@ class ContainerCTestContract(unittest.TestCase):
             {"unit", "statistical", "integration", "arbitrary", "packaging", "app_build"},
         )
         for report in reports.values():
-            self.assertEqual(ET.fromstring(report).attrib["BuildName"], "radar-linux-main-5x")
+            self.assertEqual(ET.fromstring(report).attrib["BuildName"], "radar-linux-custom")
         self.assertIn("CTest coverage: 6 tests", result.stdout)
         self.assertIn("-j2", result.stdout)
 
