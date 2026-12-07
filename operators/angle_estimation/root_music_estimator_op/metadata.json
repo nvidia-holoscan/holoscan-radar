@@ -18,8 +18,8 @@
             "0.1.0": "Gridless ULA Root-MUSIC with shared MUSIC covariance/eigenspace/EFT front-end, GPU companion-matrix rooting, spatial smoothing, diagnostics, and Python bindings."
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Angle", "Root-MUSIC", "Subspace", "GPU", "FMCW", "SIMO", "MIMO"],

@@ -33,7 +33,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 # ---------------------------------------------------------------------------
 # find_package(holoscan) resolves its own dependencies (CCCL, fmt, ...) from the SDK.
 find_package(CUDAToolkit REQUIRED)
-find_package(holoscan REQUIRED COMPONENTS core params_io testing)
+find_package(holoscan 5.1 REQUIRED COMPONENTS core params_io testing)
 # HSDK 4.x re-exported MatX from find_package(holoscan) via find_dependency.
 # HSDK 5 does not pull it in transitively, so find it explicitly.
 find_package(matx REQUIRED)

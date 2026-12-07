@@ -18,8 +18,8 @@
             "0.4.1": "Reject inputs above ctor max_points before workspace allocation or GPU work; preserve clustering within the bound"
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Clustering", "DBSCAN", "GPU"],

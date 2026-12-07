@@ -213,7 +213,7 @@ compatible Vulkan presentation surface. Startup logs
 `Radar presentation: X11 finished-image transport` for X11,
 or `Radar presentation: CUDA device <N>` for the native window path.
 
-HSDK 5.0.0.7 provides `TextLayerDesc` and `TextRunHeader`. The compositor emits
+HSDK 5 provides `TextLayerDesc` and `TextRunHeader`. The compositor emits
 an owned, host-resident uint8 tensor of SDK text records separately from the
 CUDA RGBA image. Holoviz renders labels, ticks, titles, counters, and legends;
 Radar no longer maintains bitmap glyphs or rotates text into the image.

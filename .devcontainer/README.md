@@ -83,7 +83,7 @@ The dev container uses the public HSDK 5 GA image. Pull the image before
 opening the container:
 
 ```bash
-docker pull nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13
+docker pull nvcr.io/nvidia/clara-holoscan/holoscan:v5.1.0-cuda13
 ```
 
 The image version, Holoscan CLI commands, and current packaging limitation are

@@ -19,8 +19,8 @@
             "0.1.0": "Subspace MUSIC: covariance + eig (VECTOR) + noise-subspace projector + pseudospectrum + dominant DOA; num_sources fixed/auto (EFT); max_sources/doa_multi/source_count; eigenvalues; spatial_smoothing reused from MVDR. Python bindings + pytest."
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Angle", "MUSIC", "Subspace", "GPU", "FMCW", "SIMO", "MIMO"],

@@ -12,7 +12,7 @@ unset(_sar_data_dir)
 
 if(BUILD_ALL OR APP_spotlight OR APP_video_sar OR APP_tiled_strip OR
         APP_continuous_strip OR APP_independent_images OR APP_autofocus)
-    find_package(holoscan 5 CONFIG REQUIRED COMPONENTS core visualization)
+    find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
     # SarMosaicOp decimates its parent view with a CUDA kernel, and it is used
     # by the dump and report paths as well as the display, so unlike
     # sar_image_viz this cannot be gated on Holoviz being present. Only the

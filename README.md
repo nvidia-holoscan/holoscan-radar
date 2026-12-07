@@ -5,7 +5,7 @@ Operators are implemented in C++/CUDA on MatX and compose through typed ports,
 without pipeline-specific glue between processing stages.
 
 Holoscan Radar targets HSDK 5. The Holoscan CLI pulls the public GA SDK image
-`nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13` when needed; the
+`nvcr.io/nvidia/clara-holoscan/holoscan:v5.1.0-cuda13` when needed; the
 devcontainer uses the same image. Setup and Python provider requirements are
 documented in [SDK setup](DEVELOPER.md).
 

@@ -24,8 +24,8 @@
             "1.1.0": "Replace peak_neighborhood with validated per-axis peak_radius"
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Signal Processing", "GPU", "FMCW", "Detection", "CFAR"],

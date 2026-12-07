@@ -19,8 +19,8 @@
             "0.1.0": "Capon MVDR: covariance + diagonal loading + spectrum + dominant DOA; max_sources/doa_multi/source_count; eigenvalues; spatial_smoothing"
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Angle", "MVDR", "Capon", "GPU", "FMCW", "SIMO", "MIMO"],
