@@ -67,6 +67,8 @@ def test_inherited_aoa_algorithm_presets_compile(algorithm, monkeypatch):
     module = import_module("holoscan_radar.applications.adaptive_aoa")
     preset = _ROOT / "adaptive_aoa" / "config" / f"adaptive_aoa_{algorithm}.yaml"
     workflow = module.build_graph(preset)
+    workflow.options.missing_tensor_evidence = hs.MissingEvidencePolicy.REJECT
+    workflow.options.missing_field_evidence = hs.MissingEvidencePolicy.REJECT
     assert hs.compile(workflow.graph, workflow.options).ok
 
 
