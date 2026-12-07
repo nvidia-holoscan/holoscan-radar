@@ -54,7 +54,7 @@ class FrameComposerOp : public holoscan::visualization::HolovizOp {
 
   void setup(OperatorSpec& spec) override {
     // Keep app-authored selectors and declarations in the same module:
-    // HSDK 5 has DSO-local type tokens for these typed image ports.
+    // Holoscan SDK has DSO-local type tokens for these typed image ports.
     const TensorRepresentation image_format{
         .memory_kind = MemoryKind::kCudaDevice,
         .dtype = DLDataType{kDLUInt, 8U, 1U},

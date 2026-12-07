@@ -512,7 +512,7 @@ The image was verified on an NVIDIA GB10 host as Linux `arm64` with digest
 Its CMake package is at `/usr/lib/cmake/holoscan`, including the visualization
 and testing components.
 
-Check the HSDK 5 headers when an API is not yet documented.
+Check the Holoscan SDK headers when an API is not yet documented.
 
 ## Prepare the image
 
