@@ -219,7 +219,8 @@ CUDA RGBA image. Holoviz renders labels, ticks, titles, counters, and legends;
 Radar no longer maintains bitmap glyphs or rotates text into the image.
 Every Radar image producer that feeds Holoviz declares HSDK 5.1
 `ImageFields::encoding` as `RGBA8` at compile time, matching its runtime
-descriptor; `ImageDeviceBridgeOp` preserves its input's image fields.
+descriptor. `ImageDeviceBridgeOp` preserves its input's enum image fields, such as encoding;
+a viewport may still crop the transferred image's width and height.
 Text uses the Holoscan SDK verified pixel-coordinate mode; layout and glyph sizes
 target the configured window dimensions, with compact spacing below 540 px height.
 Subplot titles are centered on their panels, with compact top insets and tighter
