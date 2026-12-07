@@ -217,6 +217,9 @@ HSDK 5 provides `TextLayerDesc` and `TextRunHeader`. The compositor emits
 an owned, host-resident uint8 tensor of SDK text records separately from the
 CUDA RGBA image. Holoviz renders labels, ticks, titles, counters, and legends;
 Radar no longer maintains bitmap glyphs or rotates text into the image.
+Every Radar image producer that feeds Holoviz declares HSDK 5.1
+`ImageFields::encoding` as `RGBA8` at compile time, matching its runtime
+descriptor; `ImageDeviceBridgeOp` preserves its input's image fields.
 Text uses the Holoscan SDK verified pixel-coordinate mode; layout and glyph sizes
 target the configured window dimensions, with compact spacing below 540 px height.
 Subplot titles are centered on their panels, with compact top insets and tighter

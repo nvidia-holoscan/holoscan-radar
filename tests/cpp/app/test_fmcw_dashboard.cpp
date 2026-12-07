@@ -1014,6 +1014,8 @@ class AgedCompletedFrameSourceOp final : public holoscan::Operator<> {
   : progress_(std::move(progress)), age_(age) {}
   void setup(holoscan::OperatorSpec& spec) override {
     spec.output(image)
+        .produces_field(holoscan::schema::ImageFields::encoding,
+                        {holoscan::schema::ImageEncoding_RGBA8})
         .tensor_field(holoscan::schema::ImageTensorFields::data)
         .produces_tensor(holoscan::TensorOutputSpec{
             .representation = {.memory_kind = holoscan::MemoryKind::kCudaDevice,

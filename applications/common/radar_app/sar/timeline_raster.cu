@@ -354,6 +354,7 @@ void TimelineRasterOp::setup(OperatorSpec& spec) {
   constexpr TensorRepresentation rgba{
       .memory_kind = MemoryKind::kCudaDevice, .dtype = DLDataType{kDLUInt, 8U, 1U}, .rank = 3U};
   spec.output(frame)
+      .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
       .tensor_field(schema::ImageTensorFields::data)
       .produces_tensor(pooled_tensor_output(
           rgba, 3U, static_cast<uint64_t>(width_) * static_cast<uint64_t>(height_) * 4U));
