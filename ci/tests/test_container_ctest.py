@@ -116,9 +116,10 @@ class ContainerCTestContract(unittest.TestCase):
                     expect_python=expected,
                 )
                 self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-                self.assertEqual(
-                    set(names), {"unit", "statistical", "integration", "arbitrary", "packaging"}
-                )
+                labels = {"unit", "statistical", "integration", "arbitrary", "packaging"}
+                if expected:
+                    labels.add("app_build")
+                self.assertEqual(set(names), labels)
 
     def test_packaging_coverage_can_be_disabled_explicitly(self):
         result, _, names = self.run_dashboard(
