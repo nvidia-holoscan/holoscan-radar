@@ -28,6 +28,7 @@
 #include <holoscan/core/port.hpp>
 #include <holoscan/core/run.hpp>
 #include <holoscan/core/temporal_contract.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/threading/thread_placement.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
@@ -196,7 +197,7 @@ RunOutcome run_backpressure_graph(bool wait) {
   graph.partition("consumer").add(sink);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   const holoscan::ThreadPlacement lane{};
   options.deployment.bind_thread_placement("producer", lane)
       .bind_thread_placement("consumer", lane);
@@ -263,7 +264,7 @@ TEST(EmitRequired, FailFastCancelsRetryingPeerAndPreservesFailure) {
     graph.partition("peer").add(peer);
     graph.partition("failure").add(failing);
     graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
-    holoscan::CompileOptions options;
+    auto options = holoscan::testing::strict_compile_options();
     const holoscan::ThreadPlacement lane{};
     options.deployment.bind_thread_placement("peer", lane).bind_thread_placement("failure", lane);
     const auto plan = holoscan::compile(graph, std::move(options));

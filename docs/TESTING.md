@@ -19,7 +19,7 @@ For SAR, derive exact per-pulse differential ranges in double precision. Map ima
 - Cover schema round trips field by field, logical/schema drift, metadata and Tensor bounds, empty optional arrays, invalid descriptors, and Graph publication/receipt. Package tests validate installed headers, exports, dependencies, and Python parity.
 - Verify aperture reform at image level against direct formation and boundary behavior through splitting/coalescing stages. More real-scene reform and backend comparisons remain qualification work; do not imply they are all covered by fixture smokes.
 
-Use the SDK's native fixture for a single operator; connect sinks for outputs under assertion and exercise optional outputs intentionally. Broad graph tests must check data, not merely successful completion. For behavior-preserving app refactors, compare deterministic logs but omit `rep_*` medoid representative fields whose near-ties can change with floating accumulation order.
+Use the SDK's native fixture for a single operator; connect sinks for outputs under assertion and exercise optional outputs intentionally. Graph tests that call `holoscan::compile()` start from `holoscan::testing::strict_compile_options()`, so missing Tensor or schema-field evidence fails now instead of at the HSDK 5.3 default change. Broad graph tests must check data, not merely successful completion. For behavior-preserving app refactors, compare deterministic logs but omit `rep_*` medoid representative fields whose near-ties can change with floating accumulation order.
 
 ## Statistical assertions
 

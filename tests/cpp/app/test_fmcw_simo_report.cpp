@@ -16,6 +16,7 @@
 #include <holoscan/core/graph.hpp>
 #include <holoscan/core/payload_options.hpp>
 #include <holoscan/core/run.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
 #include "radar_app/report/report_ops.hpp"
@@ -145,7 +146,7 @@ std::vector<std::string> run_report(ReportFrames frames, app::DetectionReportOp:
   graph.partition("application").add(source).add(report);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const char* port : {"points", "detection_idx", "range_bins", "velocity_bins"}) {
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = "source",

@@ -39,6 +39,7 @@
 #include <holoscan/core/run.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 #include <holoscan/core/tensor_output_loan.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
 #include "angle_estimation/rank_one_residual_screen_op/rank_one_residual_screen_op.hpp"
@@ -540,7 +541,7 @@ void run_selective_chain(bool retain) {
   graph.add_flow(screen->selection_mask, diagnostic_sink->mask, queue);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const char* port : {"snapshot", "baseline", "detection_idx"}) {
     bind_output(&options, "source", port);
   }

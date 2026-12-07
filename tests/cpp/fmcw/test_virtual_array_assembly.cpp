@@ -26,6 +26,7 @@
 
 #include <holoscan/core/connection_options.hpp>
 #include <holoscan/core/graph.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
@@ -328,7 +329,7 @@ TEST(VirtualArrayAssemblyOp, GeometryDirectlyDrivesBeamscan) {
       .add(spectrum_sink);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   auto bind = [&options](const char* op, const char* port) {
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = op, .output_port = port, .device = holoscan::DeviceId{0}});
