@@ -144,8 +144,10 @@ SarImageVizOp::~SarImageVizOp() {
 void SarImageVizOp::setup(OperatorSpec& spec) {
   constexpr TensorRepresentation device{
       .memory_kind = MemoryKind::kCudaDevice, .dtype = std::nullopt, .rank = std::nullopt};
-  constexpr TensorRepresentation rgba{
-      .memory_kind = MemoryKind::kCudaDevice, .dtype = DLDataType{kDLUInt, 8U, 1U}, .rank = 3U};
+  constexpr TensorRepresentation rgba{.memory_kind = MemoryKind::kCudaDevice,
+                                      .dtype = DLDataType{kDLUInt, 8U, 1U},
+                                      .rank = 3U,
+                                      .strides = TensorStridePolicy::kContiguousOnly};
   constexpr TensorRepresentation hud_text{.memory_kind = MemoryKind::kHost,
                                           .dtype = DLDataType{kDLUInt, 8U, 1U},
                                           .rank = 2U,

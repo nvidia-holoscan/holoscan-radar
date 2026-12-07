@@ -351,8 +351,10 @@ TimelineRasterOp::TimelineRasterOp(std::shared_ptr<radar::FormationHud> hud,
 }
 
 void TimelineRasterOp::setup(OperatorSpec& spec) {
-  constexpr TensorRepresentation rgba{
-      .memory_kind = MemoryKind::kCudaDevice, .dtype = DLDataType{kDLUInt, 8U, 1U}, .rank = 3U};
+  constexpr TensorRepresentation rgba{.memory_kind = MemoryKind::kCudaDevice,
+                                      .dtype = DLDataType{kDLUInt, 8U, 1U},
+                                      .rank = 3U,
+                                      .strides = TensorStridePolicy::kContiguousOnly};
   spec.output(frame)
       .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
       .tensor_field(schema::ImageTensorFields::data)
