@@ -18,7 +18,7 @@ Only the latest minor release receives fixes. While a new minor release is being
 
 ## Contributing changes
 
-- Open pull requests against `main`. Pull requests are squash-merged, so each one becomes a single commit with an `Area: Summary` subject (for example, `Operators: Add CFAR detector`). Commits must be signed off; see [CONTRIBUTING.md](CONTRIBUTING.md).
+- Open pull requests against `main` as described in [CONTRIBUTING.md](CONTRIBUTING.md). Each pull request is squash-merged into a single commit.
 - To request a backport, ask in the pull request or add the `backport release/vX.Y` label. Backports are cherry-picked with `git cherry-pick -x`, one commit per original pull request, so every release commit records the `main` commit it came from.
 - `main` and `release/**` are protected: changes require a pull request, an approving review from a code owner, and passing checks. Force-pushes and branch deletion are not allowed.
 

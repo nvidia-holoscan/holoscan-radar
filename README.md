@@ -108,7 +108,8 @@ guide covers host-side lint.
 
 ## Project references
 
-- [`DEVELOPER.md`](DEVELOPER.md): build, test, lint, and contribution workflow
+- [`CONTRIBUTING.md`](CONTRIBUTING.md): contribution scope, review, and sign-off
+- [`DEVELOPER.md`](DEVELOPER.md): build, test, and lint workflow
 - [`docs/WORKFLOWS.md`](docs/WORKFLOWS.md): supported radar chains and port wiring
 - [`docs/TESTING.md`](docs/TESTING.md): test strategy and analytic ground truth
 
