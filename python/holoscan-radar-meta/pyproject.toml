@@ -1,0 +1,22 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+
+# Metadata-only holoscan-radar distribution: installs the CUDA-qualified wheel
+# of the same version. Keep version and the pin equal to the root pyproject.toml.
+[build-system]
+requires = ["setuptools>=77.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holoscan-radar"
+version = "1.1.0"
+description = "Holoscan Radar operators: installs the CUDA-qualified holoscan-radar-cu13 wheel"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Holoscan Team" }]
+requires-python = ">=3.12"
+dependencies = ["holoscan-radar-cu13==1.1.0"]
+
+[tool.setuptools]
+packages = []

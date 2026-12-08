@@ -6,7 +6,7 @@ requires = ["scikit-build-core==1.0.3", "nanobind==3.0.1"]
 build-backend = "scikit_build_core.build"
 
 [project]
-name = "holoscan-radar"
+name = "holoscan-radar-cu13"
 version = "1.1.0"
 description = "Accelerated radar signal processing operators for the Holoscan ecosystem"
 readme = "README.md"
@@ -16,6 +16,16 @@ authors = [
     { name = "Holoscan Team" },
 ]
 requires-python = ">=3.12"
+# Core supplies the HSDK runtime under holoscan/lib; the nvidia-* wheels supply
+# the CUDA math libraries under nvidia/cu13/lib (cuSPARSE and nvJitLink arrive
+# through their own dependencies). The CUDA runtime and driver stay external.
+# Radar relies on Core's exported type tokens, so qualify every Core 5.0.x claimed.
+dependencies = [
+    "holoscan-core-cu13>=5.0,<5.1",
+    "nvidia-cufft>=12.2,<13",
+    "nvidia-cublas>=13.3,<14",
+    "nvidia-cusolver>=12.1,<13",
+]
 
 # Development tools stay out of the published radar wheel. The CLI requires
 # Python 3.12; the radar wheel uses the SDK's CPython 3.12 stable ABI.
@@ -37,10 +47,6 @@ holoscan-cli = { index = "nvidia" }
 name = "nvidia"
 url = "https://pypi.nvidia.com"
 explicit = true
-
-# NOTE: holoscan SDK is not declared as a runtime dependency here because the
-# wheel cannot guarantee binary compatibility across CUDA variants (cu12/cu13).
-# Document the install command in the README.
 
 [tool.scikit-build]
 cmake.version = ">=4.0"
