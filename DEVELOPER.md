@@ -469,6 +469,8 @@ component that scikit-build-core installs. The SDK helper does not follow link
 dependencies, so add any new owned library there explicitly. `Packaging_wheel`
 checks the name, layout, owned libraries, dependencies, `RUNPATH`s, and the
 external libraries each library needs, and builds the metadata-only wheel.
+The wheel build uses the SDK's Python Core package and nanobind 3.0.1.
+Python app bindings also require the SDK's Visualization package.
 Build the native wheel from the repository root with the CLI, which builds it in
 the development container and writes it to `build/dist/`:
 
