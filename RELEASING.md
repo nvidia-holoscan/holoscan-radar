@@ -34,6 +34,7 @@ Before building release artifacts, synchronize:
 
 - `CMakeLists.txt`: `project(... VERSION X.Y.Z)`;
 - `pyproject.toml`: `[project].version`;
+- `python/holoscan-radar-meta/pyproject.toml`: `[project].version` and its `holoscan-radar-cu13` pin;
 - `metadata.json`: `module.version`.
 
 Update versioned package examples at the same time. Dependency versions,
@@ -74,8 +75,8 @@ Release managers publish the following build artifacts after validation.
 | Native archive | `holoscan_radar-linux-<arch>-<version>_cuda<N>-archive.tar.xz`; `<arch>` is `x86_64` or `sbsa`; 1.0.0 is `holoscan_radar-linux-x86_64-1.0.0.1.0_cuda13-archive.tar.xz` | NVIDIA redistributable download with checksums in `redistrib_X.Y.Z.json`, on the [downloads page](https://developer.nvidia.com/holoscan-radar-downloads) |
 
 Installing `holoscan-radar` pulls in the runtime libraries and development files.
-No Python wheel is published; build one from source as described in
-[`pyproject.toml`](DEVELOPER.md#pyprojecttoml). See
+No Python wheel is published; build `holoscan-radar-cu13` and the metadata-only
+`holoscan-radar` from source as described in [Python wheels](DEVELOPER.md#python-wheels). See
 [package contents and consumption](pkg/holoscan-radar/README.md).
 
 ## Roles

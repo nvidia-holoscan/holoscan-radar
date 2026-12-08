@@ -439,19 +439,48 @@ for source and CI builds. No wheel is published. Key fields:
 
 | Field | Purpose |
 | --- | --- |
-| `[project].name` | Wheel distribution name |
-| `[project].version` | Sync with `metadata.json:module.version` |
-| `[project].description` | Short package description |
-| `[project].authors` | Package authors |
-| `[tool.scikit-build.cmake.define]` | CMake settings for the operators-only wheel build |
+| `[project].name` | Native wheel distribution name, `holoscan-radar-cu13` |
+| `[project].version` | Sync with `metadata.json:module.version` and `python/holoscan-radar-meta/pyproject.toml` |
+| `[project].dependencies` | Runtime wheels: HSDK Core and the CUDA math libraries |
+| `[tool.scikit-build.cmake.define]` | CMake options for wheel builds (operators only, no apps or tests) |
 
+### Python wheels
+
+Radar builds two wheel distributions:
+
+| Distribution | Contents |
+| --- | --- |
+| `holoscan-radar-cu13` | The `holoscan_radar` package: the `_radar` provider, its typing files, and the native libraries it owns under `holoscan_radar/lib/` (the FMCW and SAR operator libraries except `TensorDumpOp`, the `radar_common` libraries they link, and `libtinyxml2.so.10` for `CPHDReaderOp`) |
+| `holoscan-radar` | Metadata only; requires `holoscan-radar-cu13` at the same version |
+
+The native wheel contains operators only: no example applications, headers, or
+CMake package files. Run applications from a Python-enabled source or container
+build, and use the Debian or TGZ packages for C++ consumers. Its libraries find
+their dependencies through `RUNPATH` entries relative to the installed package:
+
+| Dependency | Provided by |
+| --- | --- |
+| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.0,<5.1` (`holoscan/lib/`) |
+| cuFFT, cuBLAS/cuBLASLt, cuSOLVER | `nvidia-cufft`, `nvidia-cublas`, `nvidia-cusolver` (`nvidia/cu13/lib/`); cuSPARSE and nvJitLink are their dependencies |
+| CUDA runtime and driver | The host environment, as for HSDK wheels |
+
+`python/cmake/wheel.cmake` declares the `holoscan-wheel-radar` install
+component that scikit-build-core installs. The SDK helper does not follow link
+dependencies, so add any new owned library there explicitly. `Packaging_wheel`
+checks the name, layout, owned libraries, dependencies, `RUNPATH`s, and the
+external libraries each library needs, and builds the metadata-only wheel.
 The wheel build uses the SDK's Python Core package and nanobind 3.0.1.
-Python app bindings also require the SDK's Visualization package. Build the
-CPython 3.12 stable ABI wheel inside the GA development container with:
+Python app bindings also require the SDK's Visualization package.
+Build the native CPython 3.12 stable ABI (`cp312-abi3`) wheel from the
+repository root with the CLI, which builds it in the development container and
+writes it to `build/dist/`:
 
 ```bash
-python3.12 -m pip wheel . --no-deps -w dist
+./holoscan-radar package holoscan-radar --pkg-generator=WHEEL
 ```
+
+Inside the development container, build the metadata-only wheel with
+`python3.12 -m build --wheel --outdir build/dist python/holoscan-radar-meta`.
 
 ---
 
@@ -462,7 +491,7 @@ python3.12 -m pip wheel . --no-deps -w dist
 | Python import / C++ namespace | `snake_case` | `holoscan.radar` |
 | Repository folder | `holoscan-<slug>` (kebab) | `holoscan-radar` |
 | Debian package | `holoscan-<slug>` (kebab) | `holoscan-radar` |
-| PyPI package | `holoscan-<slug>` (kebab) | `holoscan-radar` |
+| PyPI package | `holoscan-<slug>[-cu<major>]` (kebab) | `holoscan-radar-cu13`, `holoscan-radar` |
 | CMake option prefix | `UPPER_SNAKE` | `HOLOSCAN_RADAR_BUILD_TESTING` |
 
 ---
