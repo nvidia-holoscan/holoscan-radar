@@ -460,7 +460,7 @@ their dependencies through `RUNPATH` entries relative to the installed package:
 
 | Dependency | Provided by |
 | --- | --- |
-| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.0,<5.1` (`holoscan/lib/`) |
+| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.1,<5.2` (`holoscan/lib/`) |
 | cuFFT, cuBLAS/cuBLASLt, cuSOLVER | `nvidia-cufft`, `nvidia-cublas`, `nvidia-cusolver` (`nvidia/cu13/lib/`); cuSPARSE and nvJitLink are their dependencies |
 | CUDA runtime and driver | The host environment, as for HSDK wheels |
 
