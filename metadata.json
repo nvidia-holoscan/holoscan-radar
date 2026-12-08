@@ -39,6 +39,10 @@
       "Synthetic Aperture Radar"
     ],
     "source_repository": "https://github.com/nvidia-holoscan/holoscan-radar",
+    "binary_packages": {
+      "debian": "holoscan-radar",
+      "wheel": "holoscan-radar-cu13"
+    },
     "operator_names": [
       "beamscan_estimator_op",
       "cfar_detector_op",
