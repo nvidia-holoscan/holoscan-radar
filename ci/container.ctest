@@ -15,7 +15,7 @@
 #   CTEST_SITE             CDash site name (default: "SITE_NA")
 #   CTEST_BUILD_NAME       Exact dashboard build name; when omitted, compose
 #                          one from BUILD_NAME_PREFIX / PLATFORM_NAME / TAG
-#   RADAR_CDASH_BUILD_NAME Jenkins/CDash build-name override, applied just
+#   RADAR_CDASH_BUILD_NAME CI/CDash build-name override, applied just
 #                          before ctest_start (reserved -D names can be reset)
 #   CTEST_BUILD_FLAGS      Optional flags for ctest_build, e.g. "-j24"
 #   CTEST_NIGHTLY_START_TIME  Nightly dashboard boundary (default: 06:00 UTC)
@@ -159,7 +159,7 @@ function(submit_results)
     endif()
 endfunction()
 
-# Assign the Jenkins override after the local default has been established.
+# Assign the CI override after the local default has been established.
 if(RADAR_CDASH_BUILD_NAME)
     set(CTEST_BUILD_NAME "${RADAR_CDASH_BUILD_NAME}")
 endif()

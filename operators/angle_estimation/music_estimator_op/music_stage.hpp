@@ -220,7 +220,7 @@ __device__ inline T& music_spectrum_at(T* spec, int64_t ia, int64_t ie, int64_t 
 // thousands of beams; staging it into shared moves that traffic off the L1TEX
 // load path. (MVDR's capon_reduce_kernel carries an older "shared was slower,
 // kernel is latency-bound" note from a different GPU - it does not hold here;
-// CLARAHOLOS-3398 tracks reevaluating the Capon path.) The launch falls back to
+// reevaluating the Capon path is future work.) The launch falls back to
 // Staged=false when P_n does not
 // fit the shared-memory budget. The inner reduction over c2 is carried in
 // four independent accumulators so the FMAs pipeline.
