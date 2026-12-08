@@ -77,8 +77,9 @@ results against independent analytic predictions.
 
 Open a draft pull request if you want early feedback. Before requesting review:
 
-- Run `pre-commit run --all-files` and `./holoscan-radar test`, or the tests
-  relevant to your change, and state any tests you could not run.
+- Run `pre-commit run --all-files` and the tests relevant to your change; run
+  the full `./holoscan-radar test` suite for broad changes. State any tests you
+  could not run.
 - Report the SDK version, GPU and platform, exact test commands, and results in
   the pull request.
 - Update public headers, parameter and wire schemas, owner READMEs, Python
