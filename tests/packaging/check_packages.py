@@ -431,13 +431,124 @@ def check_native_consumer(args, prefix, name, expected=(), absent=()):
             )
 
 
+WHEEL_DEPENDENCIES = {
+    "holoscan-core-cu13>=5.0,<5.1",
+    "nvidia-cufft>=12.2,<13",
+    "nvidia-cublas>=13.3,<14",
+    "nvidia-cusolver>=12.1,<13",
+}
+# Libraries the wheel may load from outside its own payload: the Core wheel, the
+# nvidia-* CUDA wheels, the external CUDA runtime, and the platform baseline.
+WHEEL_EXTERNAL_LIBRARIES = re.compile(
+    r"libholoscan_(core|config|config_io|logger|params|schema)\.so\.5"
+    r"|lib(cufft\.so\.12|cublas(Lt)?\.so\.13|cusolver\.so\.12|cudart\.so\.13)"
+    r"|lib(c|m|dl|pthread|rt)\.so\.[0-9]+|libstdc\+\+\.so\.6|libgcc_s\.so\.1"
+    r"|ld-linux-[a-z0-9_-]+\.so\.[0-9]+"
+)
+WHEEL_RUNPATHS = {
+    "holoscan_radar": "$ORIGIN/lib:$ORIGIN/../holoscan/lib:$ORIGIN/../nvidia/cu13/lib",
+    "holoscan_radar/lib": "$ORIGIN:$ORIGIN/../../holoscan/lib:$ORIGIN/../../nvidia/cu13/lib",
+}
+
+
+def normalize_requirement(requirement):
+    name, specifiers = re.fullmatch(
+        r"([A-Za-z0-9_.-]+)(.*)", re.sub(r"\s", "", requirement)
+    ).groups()
+    return name.lower(), tuple(sorted(specifiers.split(",")))
+
+
+def dynamic_entries(path, tag):
+    output = subprocess.run(
+        ["readelf", "-d", str(path)], text=True, capture_output=True, check=True
+    ).stdout
+    return re.findall(rf"\({tag}\)\s+.*\[(.+)\]", output)
+
+
+def check_wheel_payload(wheel, extracted, version):
+    """Check the qualified wheel's name, layout, metadata, and native closure."""
+    name = re.fullmatch(r"holoscan_radar_cu13-(.+)-cp312-abi3-(.+)\.whl", wheel.name)
+    if not name or name.group(1) != version:
+        raise RuntimeError(f"Unexpected wheel name {wheel.name}")
+    dist_info = f"holoscan_radar_cu13-{version}.dist-info"
+    python_files = {"__init__.py", "__init__.pyi", "py.typed", "_radar.abi3.so"}
+    owned = re.compile(rf"libholoscan_radar_\w+\.so\.{version.split('.')[0]}|libtinyxml2\.so\.10")
+    native = set()
+    for entry in extracted.rglob("*"):
+        if entry.is_dir():
+            continue
+        relative = entry.relative_to(extracted).as_posix()
+        top, _, rest = relative.partition("/")
+        if top == dist_info:
+            continue
+        if top != "holoscan_radar" or not (rest in python_files or rest.startswith("lib/")):
+            raise RuntimeError(f"Unexpected wheel entry {relative}")
+        if rest.startswith("lib/"):
+            if not owned.fullmatch(rest[4:]):
+                raise RuntimeError(f"Unexpected owned library {relative}")
+            native.add(rest[4:])
+    missing = python_files - {p.name for p in (extracted / "holoscan_radar").iterdir()}
+    if missing or not any(lib.startswith("libholoscan_radar_radar_common.") for lib in native):
+        raise RuntimeError(f"Wheel missing {sorted(missing) or 'radar_common'}")
+    if any(re.search(r"simulator|dashboard|radar_app|tensor_dump", lib) for lib in native):
+        raise RuntimeError(f"Wheel contains app or excluded libraries: {sorted(native)}")
+    metadata = (extracted / dist_info / "METADATA").read_text()
+    requires = set(re.findall(r"^Requires-Dist: (.+)$", metadata, re.M))
+    if set(map(normalize_requirement, requires)) != set(
+        map(normalize_requirement, WHEEL_DEPENDENCIES)
+    ):
+        raise RuntimeError(f"Unexpected wheel dependencies {sorted(requires)}")
+    for library in [
+        extracted / "holoscan_radar/_radar.abi3.so",
+        *(extracted / "holoscan_radar/lib").iterdir(),
+    ]:
+        directory = library.parent.relative_to(extracted).as_posix()
+        runpath = dynamic_entries(library, "RUNPATH") + dynamic_entries(library, "RPATH")
+        if runpath != [WHEEL_RUNPATHS[directory]]:
+            raise RuntimeError(f"{library.name} has search path {runpath}")
+        for needed in dynamic_entries(library, "NEEDED"):
+            if needed not in native and not WHEEL_EXTERNAL_LIBRARIES.fullmatch(needed):
+                raise RuntimeError(f"{library.name} needs unowned library {needed}")
+
+
+def check_meta_wheel(args, version):
+    """Build the metadata-only holoscan-radar wheel and check its single pin."""
+    source = args.work / "meta-source"
+    shutil.copytree(args.source / "python/holoscan-radar-meta", source, symlinks=False)
+    run(
+        sys.executable,
+        "-m",
+        "pip",
+        "wheel",
+        "--no-deps",
+        "-w",
+        args.work / "artifacts",
+        source,
+        cwd=args.work,
+    )
+    wheel = args.work / "artifacts" / f"holoscan_radar-{version}-py3-none-any.whl"
+    with zipfile.ZipFile(wheel) as archive:
+        names = archive.namelist()
+        metadata = archive.read(f"holoscan_radar-{version}.dist-info/METADATA").decode()
+    if any(not entry.startswith(f"holoscan_radar-{version}.dist-info/") for entry in names):
+        raise RuntimeError(f"Meta-wheel is not metadata-only: {names}")
+    requires = re.findall(r"^Requires-Dist: (.+)$", metadata, re.M)
+    if requires != [f"holoscan-radar-cu13=={version}"]:
+        raise RuntimeError(f"Meta-wheel requires {requires}")
+
+
 def check_wheel(args):
     _, artifacts = package_with_cli(args, "WHEEL")
     wheels = list(artifacts.glob("*.whl"))
     if len(wheels) != 1:
         raise RuntimeError(f"Expected one wheel artifact, found {wheels}")
+    version = tomllib.loads((args.source / "pyproject.toml").read_text())["project"]["version"]
+    extracted = args.work / "wheel-contents"
     with zipfile.ZipFile(wheels[0]) as wheel:
+        wheel.extractall(extracted)
         names = wheel.namelist()
+    check_wheel_payload(wheels[0], extracted, version)
+    check_meta_wheel(args, version)
     for name in ("LICENSE", "NOTICE"):
         if not any(entry.endswith(f".dist-info/licenses/{name}") for entry in names):
             raise RuntimeError(f"Wheel metadata missing {name}")
