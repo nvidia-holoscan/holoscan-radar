@@ -82,6 +82,7 @@ class FrameComposerOp : public holoscan::visualization::HolovizOp {
                                                              .rank = 1U}});
     }
     spec.output(output(), "output")
+        .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
         .tensor_field(schema::ImageTensorFields::data)
         .produces_tensor(TensorOutputSpec{
             .representation = image_format,

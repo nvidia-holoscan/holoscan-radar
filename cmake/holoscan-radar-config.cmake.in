@@ -4,7 +4,7 @@
 @PACKAGE_INIT@
 
 include(CMakeFindDependencyMacro)
-find_dependency(holoscan 5.0 CONFIG COMPONENTS core params_io)
+find_dependency(holoscan 5.1 CONFIG COMPONENTS core params_io)
 find_dependency(CUDAToolkit)
 # Shared libraries keep MatX, tinyxml2, and Threads private; static exports
 # name them as link dependencies.

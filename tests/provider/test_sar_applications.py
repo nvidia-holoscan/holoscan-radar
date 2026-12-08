@@ -114,7 +114,11 @@ def test_sar_headless_visualization_executes(app, tmp_path):
     source = _preset(app, f"{app}_generated_smoke.yaml")
     path = _write_config(source, tmp_path / "viz.yaml", visualize=True)
     workflow = _builder(app)(path)
-    plan = hs.compile(workflow.graph, workflow.options)
+    # The SAR options property returns a fresh object on each read.
+    options = workflow.options
+    options.missing_tensor_evidence = hs.MissingEvidencePolicy.REJECT
+    options.missing_field_evidence = hs.MissingEvidencePolicy.REJECT
+    plan = hs.compile(workflow.graph, options)
     assert plan.ok, plan.json()
     assert workflow.run() > 0
 

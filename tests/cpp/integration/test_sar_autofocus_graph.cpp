@@ -48,6 +48,7 @@
 #include <holoscan/core/run.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 #include <holoscan/core/tensor_output_loan.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
 #include "radar_common/descriptors/coordinate_frame.hpp"
@@ -512,7 +513,7 @@ HostTensor run_form(const std::vector<double>& inject, const std::vector<double>
   bp.set_params(form_params(geometry));
   const auto image_sink = graph.op<ImageCollectOp>("image_sink");
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const char* port : {"range_profiles", "positions", "reference_position", "control",
                            "inject_phase", "correct_phase"}) {
     bind_output(&options, "source", port);
@@ -596,7 +597,7 @@ Estimate run_estimate(const std::vector<std::complex<float>>& img,
   const auto phase_sink = graph.op<PhaseCollectOp>("phase_sink");
   const auto sharpness_sink = graph.op<SharpnessCollectOp>("sharpness_sink");
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const char* port : {"range_profiles", "positions", "reference_position", "control",
                            "inject_phase", "correct_phase"}) {
     bind_output(&options, "source", port);
@@ -904,7 +905,7 @@ Figure2Result run_fig2(bool inject, bool autofocus, const std::vector<double>& a
   const auto control_sink = graph.op<ControlCollectOp>("control_sink");
   const auto profile_sink = graph.op<ProfileCollectOp>("profile_sink");
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const char* port : {"range_profiles", "positions", "reference_position", "control",
                            "inject_phase", "correct_phase"}) {
     bind_output(&options, "source", port);

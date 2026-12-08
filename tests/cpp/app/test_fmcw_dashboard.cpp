@@ -27,6 +27,7 @@
 #include <holoscan/core/graph.hpp>
 #include <holoscan/core/run.hpp>
 #include <holoscan/sensor_io/schemas/image_schema_traits.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 #include <holoscan/visualization/holoviz_op.hpp>
@@ -103,7 +104,7 @@ TEST(FmcwDashboardTest, ConnectsImageAndNativeHostTextToHsdk5Holoviz) {
   graph.add_flow(source->text, frame->tensor_layer_input(1));
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
       .operator_path = "source", .output_port = "rgba", .device = holoscan::DeviceId{0}});
   options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
@@ -1013,6 +1014,8 @@ class AgedCompletedFrameSourceOp final : public holoscan::Operator<> {
   : progress_(std::move(progress)), age_(age) {}
   void setup(holoscan::OperatorSpec& spec) override {
     spec.output(image)
+        .produces_field(holoscan::schema::ImageFields::encoding,
+                        {holoscan::schema::ImageEncoding_RGBA8})
         .tensor_field(holoscan::schema::ImageTensorFields::data)
         .produces_tensor(holoscan::TensorOutputSpec{
             .representation = {.memory_kind = holoscan::MemoryKind::kCudaDevice,
@@ -1073,7 +1076,7 @@ TEST(CompletedFrameReplay, AcceptsOldAcquisitionTimesAndRetainsTheOriginalStamp)
   graph.add_flow(replay->output, sink->image);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>(
       "clock", holoscan::RealtimeClock::Config{.initial_time_offset = 60.0}));
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   const auto device = radar::app::application_device();
   for (const auto* name : {"source", "replay"})
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
@@ -1197,7 +1200,7 @@ TEST(CompletedFrameDock, RetainsOldContentStampsWithoutWaitingForMatchingTimelin
   graph.add_flow(dock->output, sink->image);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>(
       "clock", holoscan::RealtimeClock::Config{.initial_time_offset = 60.0}));
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const auto* name : {"source", "footer", "dock"})
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = name,
@@ -1231,7 +1234,7 @@ TEST(CompletedFrameDock, CompilesTheActualNativePresentationBranchWithoutOpening
   radar::app::VisualizationConfig config;
   config.x11_presentation = false;
   config.window_title = "native dock compile check";
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   for (const auto* name : {"image", "footer"})
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = name,

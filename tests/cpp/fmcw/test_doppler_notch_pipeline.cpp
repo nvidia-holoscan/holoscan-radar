@@ -22,6 +22,7 @@
 #include <holoscan/core/connection_options.hpp>
 #include <holoscan/core/graph.hpp>
 #include <holoscan/core/run.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
 #include "fmcw/ddm_dense_demultiplex_op/ddm_dense_demultiplex_op.hpp"
@@ -171,7 +172,7 @@ PipelineResult run_pipeline(const sim::SimResult& simulated, const hr::DDMCodeDe
   graph.add_flow(demux->velocity_bins_out, axis_sink->in, queue);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   bind_output(&options, source_name, "out");
   bind_output(&options, range_name, "range_profiles");
   bind_output(&options, range_name, "range_bins");

@@ -49,6 +49,7 @@ class RgbaImageBridgeOp final : public Operator<> {
         .bounds = bounds,
     });
     spec.output(image)
+        .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
         .tensor_field(schema::ImageTensorFields::data)
         .produces_tensor(TensorOutputSpec{
             .representation = format,

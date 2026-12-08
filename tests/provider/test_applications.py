@@ -102,6 +102,8 @@ def test_visualization_preset_compiles(module, directory, preset, monkeypatch):
     monkeypatch.setattr(_radar, "_application_composer_device", lambda: select(False, False, True))
     path = _ROOT / directory / "config" / f"{preset}.yaml"
     workflow = module.build_graph(path)
+    workflow.options.missing_tensor_evidence = hs.MissingEvidencePolicy.REJECT
+    workflow.options.missing_field_evidence = hs.MissingEvidencePolicy.REJECT
     plan = hs.compile(workflow.graph, workflow.options)
     assert plan.ok, plan.json()
 

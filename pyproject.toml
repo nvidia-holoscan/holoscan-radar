@@ -19,9 +19,9 @@ requires-python = ">=3.12"
 # Core supplies the HSDK runtime under holoscan/lib; the nvidia-* wheels supply
 # the CUDA math libraries under nvidia/cu13/lib (cuSPARSE and nvJitLink arrive
 # through their own dependencies). The CUDA runtime and driver stay external.
-# Radar relies on Core's exported type tokens, so qualify every Core 5.0.x claimed.
+# Radar relies on Core's exported type tokens, so qualify every Core 5.1.x claimed.
 dependencies = [
-    "holoscan-core-cu13>=5.0,<5.1",
+    "holoscan-core-cu13>=5.1,<5.2",
     "nvidia-cufft>=12.2,<13",
     "nvidia-cublas>=13.3,<14",
     "nvidia-cusolver>=12.1,<13",
@@ -30,7 +30,7 @@ dependencies = [
 # Development tools stay out of the published radar wheel. The CLI requires
 # Python 3.12; the radar wheel uses the SDK's CPython 3.12 stable ABI.
 [dependency-groups]
-cli = ["holoscan-cli==5.0.0"]
+cli = ["holoscan-cli==5.1.0"]
 test = ["pytest==8.4.2", "pytest-timeout==2.4.0"]
 
 [tool.uv]
@@ -39,7 +39,7 @@ default-groups = ["cli", "test"]
 # The host venv holds only the development tools; the wheel's runtime
 # dependencies need glibc 2.39 and belong in the container or the install target.
 override-dependencies = [
-    "holoscan-core-cu13>=5.0,<5.1; sys_platform == 'never'",
+    "holoscan-core-cu13>=5.1,<5.2; sys_platform == 'never'",
     "nvidia-cufft>=12.2,<13; sys_platform == 'never'",
     "nvidia-cublas>=13.3,<14; sys_platform == 'never'",
     "nvidia-cusolver>=12.1,<13; sys_platform == 'never'",

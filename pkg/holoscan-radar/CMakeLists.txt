@@ -8,7 +8,7 @@ include(holohub_configure_deb)
 # Package selection runs before operators/; wait for the final target graph so
 # dependencies also reflect CPHD enabled by apps or explicit cached preferences.
 function(holoscan_radar_configure_deb)
-    set(_radar_deb_depends "holoscan (>= 5.0.0)")
+    set(_radar_deb_depends "holoscan (>= 5.1.0)")
     if(TARGET cphd_reader_op)
         if(BUILD_SHARED_LIBS)
             string(APPEND _radar_deb_depends ", libtinyxml2-10")

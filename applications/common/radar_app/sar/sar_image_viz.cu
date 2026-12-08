@@ -144,8 +144,10 @@ SarImageVizOp::~SarImageVizOp() {
 void SarImageVizOp::setup(OperatorSpec& spec) {
   constexpr TensorRepresentation device{
       .memory_kind = MemoryKind::kCudaDevice, .dtype = std::nullopt, .rank = std::nullopt};
-  constexpr TensorRepresentation rgba{
-      .memory_kind = MemoryKind::kCudaDevice, .dtype = DLDataType{kDLUInt, 8U, 1U}, .rank = 3U};
+  constexpr TensorRepresentation rgba{.memory_kind = MemoryKind::kCudaDevice,
+                                      .dtype = DLDataType{kDLUInt, 8U, 1U},
+                                      .rank = 3U,
+                                      .strides = TensorStridePolicy::kContiguousOnly};
   constexpr TensorRepresentation hud_text{.memory_kind = MemoryKind::kHost,
                                           .dtype = DLDataType{kDLUInt, 8U, 1U},
                                           .rank = 2U,
@@ -154,6 +156,7 @@ void SarImageVizOp::setup(OperatorSpec& spec) {
       .memory_kind = MemoryKind::kHost, .dtype = DLDataType{kDLFloat, 32U, 1U}, .rank = 1U};
   spec.input(image).queue_depth(4U).expects_tensor(tensor_input(device));
   spec.output(frame)
+      .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
       .tensor_field(schema::ImageTensorFields::data)
       .produces_tensor(pooled_tensor_output(
           rgba, 3U,

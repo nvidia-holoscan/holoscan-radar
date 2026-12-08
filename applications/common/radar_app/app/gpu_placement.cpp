@@ -33,7 +33,7 @@ thread_local std::optional<int> display_device_ordinal;
 thread_local std::optional<int> capture_device_ordinal;
 
 #if HOLOSCAN_RADAR_HAS_HSDK5_HOLOVIZ
-// HSDK 5.0's public HolovizOp has no adapter query or selection parameter.
+// HSDK 5.1's public HolovizOp has no adapter query or selection parameter.
 // Keep this dependency on its internal renderer isolated here and match the
 // installed operator's first-adapter / first-presentable-adapter policy.
 void discover_renderer_devices(bool window) {

@@ -40,6 +40,7 @@
 #include <holoscan/core/run.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 #include <holoscan/core/tensor_output_loan.hpp>
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
@@ -795,7 +796,7 @@ TEST(DDMDenseDemultiplexOp, DopplerProducerPublishesAxisBeforeMapTrigger) {
       .add(axis_sink);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   const auto bind = [&options](const char* op, const char* port) {
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = op, .output_port = port, .device = holoscan::DeviceId{0}});

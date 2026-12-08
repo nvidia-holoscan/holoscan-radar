@@ -16,9 +16,9 @@
             "0.1.0": "Initial sparse DDM power-fold release"
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
+            "minimum_required_version": "5.1.0",
             "tested_versions": [
-                "5.0.0"
+                "5.1.0"
             ]
         },
         "platforms": [

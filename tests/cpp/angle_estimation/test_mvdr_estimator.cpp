@@ -524,7 +524,7 @@ TYPED_TEST(MVDRAngleBoundaries, UnwiredEigenvaluesMatchWiredAcrossChangedMaskedI
   ASSERT_TRUE(wired.ok()) << wired.describe_failure();
   const auto unwired = run(false);
   ASSERT_TRUE(unwired.ok()) << unwired.describe_failure();
-  EXPECT_THROW((unwired.template snapshots<holoscan::Tensor>("eigenvalues")),
+  EXPECT_THROW(static_cast<void>(unwired.template snapshots<holoscan::Tensor>("eigenvalues")),
                std::invalid_argument);
   for (const char* port : compared_ports) {
     const auto reference = mvdr_frames(wired, port);

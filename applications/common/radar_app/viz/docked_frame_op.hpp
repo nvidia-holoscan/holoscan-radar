@@ -55,6 +55,7 @@ class DockedFrameOp final : public Operator<> {
           .tensor_field(schema::ImageTensorFields::data)
           .expects_tensor(TensorInputSpec{.representation = format});
     spec.output(output)
+        .produces_field(schema::ImageFields::encoding, {schema::ImageEncoding_RGBA8})
         .tensor_field(schema::ImageTensorFields::data)
         .produces_tensor(TensorOutputSpec{
             .representation = format,

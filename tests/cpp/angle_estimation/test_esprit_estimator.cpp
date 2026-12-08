@@ -23,6 +23,7 @@
 #include <utility>
 #include <vector>
 
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
@@ -1368,7 +1369,7 @@ TEST(ESPRITEstimatorOpTest, ReducedSubarrayDirectlyDrivesEstimator) {
   graph.partition("integration").add(source).add(selector).add(estimator).add(aoa_sink);
   graph.set_default_clock(graph.add_clock<holoscan::RealtimeClock>("clock"));
 
-  holoscan::CompileOptions options;
+  auto options = holoscan::testing::strict_compile_options();
   const auto bind = [&options](const char* op, const char* port) {
     options.deployment.bind_tensor_output_device(holoscan::TensorOutputDevicePlacement{
         .operator_path = op, .output_port = port, .device = holoscan::DeviceId{0}});

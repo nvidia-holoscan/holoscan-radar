@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 # SPDX-License-Identifier: Apache-2.0
 
-find_package(holoscan 5 CONFIG REQUIRED COMPONENTS core visualization)
+find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
 
 add_executable(independent_images independent_images.cpp)
 target_include_directories(independent_images PRIVATE

@@ -21,6 +21,8 @@ For SAR, derive exact per-pulse differential ranges in double precision. Map ima
 
 Use the SDK's native fixture for a single operator; connect sinks for outputs under assertion and exercise optional outputs intentionally. Broad graph tests must check data, not merely successful completion. For behavior-preserving app refactors, compare deterministic logs but omit `rep_*` medoid representative fields whose near-ties can change with floating accumulation order.
 
+Graph tests that call `holoscan::compile()` start from `holoscan::testing::strict_compile_options()`, and Python application-graph tests set both `CompileOptions` missing-evidence policies to `hs.MissingEvidencePolicy.REJECT`, so a test fails when a port leaves out Tensor or schema-field evidence that a connected port requires (for example dtype, rank, strides, or image encoding). With default options, HSDK 5.1 and 5.2 only warn about that missing evidence; HSDK 5.3 rejects it by default.
+
 ## Statistical assertions
 
 Monte Carlo checks cover noise statistics, detector false-alarm probability, detection probability, estimator bias/variance and multi-source separation where applicable. Use independent seeded trials, justified sample counts and confidence intervals; never tune assertions to one random draw. Preserve the C++ `statistical` tier in ordinary full validation. CFAR calibration is expensive and retains its existing C++/Python library APIs; calibrating and then testing the same training samples is not independent validation.

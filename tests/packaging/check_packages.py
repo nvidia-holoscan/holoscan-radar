@@ -432,7 +432,7 @@ def check_native_consumer(args, prefix, name, expected=(), absent=()):
 
 
 WHEEL_DEPENDENCIES = {
-    "holoscan-core-cu13>=5.0,<5.1",
+    "holoscan-core-cu13>=5.1,<5.2",
     "nvidia-cufft>=12.2,<13",
     "nvidia-cublas>=13.3,<14",
     "nvidia-cusolver>=12.1,<13",

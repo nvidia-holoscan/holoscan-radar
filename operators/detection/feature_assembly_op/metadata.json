@@ -17,8 +17,8 @@
             "0.4.0": "Rename dense scan-coordinate inputs to az_grid and el_grid"
         },
         "holoscan_sdk": {
-            "minimum_required_version": "5.0.0",
-            "tested_versions": ["5.0.0"]
+            "minimum_required_version": "5.1.0",
+            "tested_versions": ["5.1.0"]
         },
         "platforms": ["x86_64", "aarch64"],
         "tags": ["Radar", "Detection", "Clustering", "Bridge", "GPU", "FMCW", "Pulse-Doppler"],

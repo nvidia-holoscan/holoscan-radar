@@ -25,6 +25,7 @@
 #include <string>
 #include <vector>
 
+#include <holoscan/testing/compile_options.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 #include <holoscan/core/compile.hpp>
 #include <holoscan/core/connection_options.hpp>
@@ -280,7 +281,7 @@ TEST(CphdReaderOp, PartialPublicationRetriesPreserveOrderAndStampAndCancel) {
     graph.partition("reference").add(reference);
     graph.partition("boundary").add(boundary);
     graph.set_default_clock(graph.add_clock<RealtimeClock>("clock"));
-    CompileOptions options;
+    auto options = holoscan::testing::strict_compile_options();
     for (const char* lane : {"reader", "history", "positions", "reference", "boundary"})
       options.deployment.bind_thread_placement(lane, ThreadPlacement{});
     for (const char* port : {"phase_history", "positions", "reference_position", "sample_axis",

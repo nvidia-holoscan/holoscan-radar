@@ -196,7 +196,7 @@ and composition devices and `X11 finished-image transport`. All DSP, plot
 composition and native SDK text rendering remain on the GPU; the host only packs
 and transports finished pixels. No GPU visibility setting is required.
 
-HSDK 5.0 has no public renderer-device override: the application isolates its
+HSDK 5.1 has no public renderer-device override: the application isolates its
 startup discovery for SAR and other window systems in
 `radar_app/app/gpu_placement.cpp`, using the installed renderer API and the SDK's
 adapter-selection order. A small temporary window
@@ -460,7 +460,7 @@ their dependencies through `RUNPATH` entries relative to the installed package:
 
 | Dependency | Provided by |
 | --- | --- |
-| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.0,<5.1` (`holoscan/lib/`) |
+| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.1,<5.2` (`holoscan/lib/`) |
 | cuFFT, cuBLAS/cuBLASLt, cuSOLVER | `nvidia-cufft`, `nvidia-cublas`, `nvidia-cusolver` (`nvidia/cu13/lib/`); cuSPARSE and nvJitLink are their dependencies |
 | CUDA runtime and driver | The host environment, as for HSDK wheels |
 
@@ -534,13 +534,9 @@ For TGZ archives, install it yourself; see the
 
 ## SDK development image
 
-Holoscan Radar builds against the public HSDK 5 GA image
-`nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13`.
-
-The image was verified on an NVIDIA GB10 host as Linux `arm64` with digest
-`sha256:faa23a3a2479697fd64babcb27d28cf97f21d5da54d65c92225f8a9b0d99264a`.
-Its CMake package is at `/usr/lib/cmake/holoscan`, including the visualization
-and testing components.
+Holoscan Radar builds against the public HSDK 5.1 GA image
+`nvcr.io/nvidia/clara-holoscan/holoscan:v5.1.0-cuda13`. Its CMake package is at
+`/usr/lib/cmake/holoscan`, including the visualization and testing components.
 
 Check the Holoscan SDK headers when an API is not yet documented.
 
@@ -550,7 +546,7 @@ From the repository root on the host, install the CLI as described in
 [`DEVELOPER.md`](DEVELOPER.md#holoscan-cli). You can pull the SDK image directly:
 
 ```bash
-docker pull nvcr.io/nvidia/clara-holoscan/holoscan:v5.0.0-cuda13
+docker pull nvcr.io/nvidia/clara-holoscan/holoscan:v5.1.0-cuda13
 ```
 
 The CLI pulls the GA base image when needed. You can build the project

@@ -57,6 +57,7 @@ class ImageDeviceBridgeOp final : public Operator<> {
             .representation = format(Upload ? MemoryKind::kHost : MemoryKind::kCudaDevice),
             .bounds = bounds});
     spec.output(image_out)
+        .preserves_fields(image_in)
         .tensor_field(schema::ImageTensorFields::data)
         .produces_tensor(TensorOutputSpec{
             .representation = format(Upload ? MemoryKind::kCudaDevice : MemoryKind::kHost),

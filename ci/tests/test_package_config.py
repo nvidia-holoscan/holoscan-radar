@@ -79,7 +79,7 @@ class InstalledConfig(unittest.TestCase):
                         ["dpkg-deb", "--field", str(package), "Depends"],
                         text=True,
                     ).strip()
-                    expected = "holoscan (>= 5.0.0)"
+                    expected = "holoscan (>= 5.1.0)"
                     if enabled:
                         expected += ", libtinyxml2-10" if shared else ", libtinyxml2-dev"
                     self.assertEqual(depends, expected)
