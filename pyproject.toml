@@ -36,6 +36,14 @@ test = ["pytest==8.4.2", "pytest-timeout==2.4.0"]
 [tool.uv]
 package = false
 default-groups = ["cli", "test"]
+# The host venv holds only the development tools; the wheel's runtime
+# dependencies need glibc 2.39 and belong in the container or the install target.
+override-dependencies = [
+    "holoscan-core-cu13>=5.0,<5.1; sys_platform == 'never'",
+    "nvidia-cufft>=12.2,<13; sys_platform == 'never'",
+    "nvidia-cublas>=13.3,<14; sys_platform == 'never'",
+    "nvidia-cusolver>=12.1,<13; sys_platform == 'never'",
+]
 
 [tool.uv.dependency-groups]
 cli = { requires-python = ">=3.11" }
