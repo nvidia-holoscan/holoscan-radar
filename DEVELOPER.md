@@ -460,7 +460,7 @@ their dependencies through `RUNPATH` entries relative to the installed package:
 
 | Dependency | Provided by |
 | --- | --- |
-| HSDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.0,<5.1` (`holoscan/lib/`) |
+| Holoscan SDK runtime (`libholoscan_core.so.5`, …) | `holoscan-core-cu13>=5.0,<5.1` (`holoscan/lib/`) |
 | cuFFT, cuBLAS/cuBLASLt, cuSOLVER | `nvidia-cufft`, `nvidia-cublas`, `nvidia-cusolver` (`nvidia/cu13/lib/`); cuSPARSE and nvJitLink are their dependencies |
 | CUDA runtime and driver | The host environment, as for HSDK wheels |
 
@@ -469,12 +469,15 @@ component that scikit-build-core installs. The SDK helper does not follow link
 dependencies, so add any new owned library there explicitly. `Packaging_wheel`
 checks the name, layout, owned libraries, dependencies, `RUNPATH`s, and the
 external libraries each library needs, and builds the metadata-only wheel.
-Build both wheels inside the GA development container with:
+Build the native wheel from the repository root with the CLI, which builds it in
+the development container and writes it to `build/dist/`:
 
 ```bash
-python3.12 -m build --wheel --outdir dist .
-python3.12 -m build --wheel --outdir dist python/holoscan-radar-meta
+./holoscan-radar package holoscan-radar --pkg-generator=WHEEL
 ```
+
+Inside the development container, build the metadata-only wheel with
+`python3.12 -m build --wheel --outdir build/dist python/holoscan-radar-meta`.
 
 ---
 
