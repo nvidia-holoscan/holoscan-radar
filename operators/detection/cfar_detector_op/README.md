@@ -218,8 +218,7 @@ alphas, trial budget, coverage, seed/algorithm version, timestamps, and elapsed
 time. Store the metadata alongside the LUT and regenerate when its noise-model
 configuration changes. YAML serialization of the returned ordinary Python
 values is also supported. This version has no calibration CLI or persistent
-runtime cache. A more efficient rare-event estimator is tracked as P1 in
-[CLARAHOLOS-3583](https://nvidia.atlassian.net/browse/CLARAHOLOS-3583).
+runtime cache. A more efficient rare-event estimator is future work.
 
 ### Local calibration timing
 

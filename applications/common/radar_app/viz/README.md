@@ -74,7 +74,7 @@ use the existing radar-boresight presentation conversion.
 
 ## Measured scaling cost
 
-A matched MIMO TDM check at `d9d92ac5` on 2026-10-21 used the Release staging CUDA 13 image
+A matched MIMO TDM check on 2026-10-21 used a Holoscan SDK 5.0 CUDA 13 image
 on NVIDIA GB10 (driver 580.173.02), a 1280 by 720 Xvfb window, the production
 64 by 256 power map, 10 Hz input, and the default sampling settings above.
 The comparison toggled only `noise_scaling` on the same binary. Nsight Systems
@@ -217,7 +217,7 @@ HSDK 5.0.0.7 provides `TextLayerDesc` and `TextRunHeader`. The compositor emits
 an owned, host-resident uint8 tensor of SDK text records separately from the
 CUDA RGBA image. Holoviz renders labels, ticks, titles, counters, and legends;
 Radar no longer maintains bitmap glyphs or rotates text into the image.
-Text uses the staging SDK's verified pixel-coordinate mode; layout and glyph sizes
+Text uses the Holoscan SDK verified pixel-coordinate mode; layout and glyph sizes
 target the configured window dimensions, with compact spacing below 540 px height.
 Subplot titles are centered on their panels, with compact top insets and tighter
 spacing above the data; axis captions are centered on the plot area.
