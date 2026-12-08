@@ -443,11 +443,11 @@ for source and CI builds. No wheel is published. Key fields:
 | `[project].version` | Sync with `metadata.json:module.version` |
 | `[project].description` | Short package description |
 | `[project].authors` | Package authors |
-| `[tool.scikit-build].cmake.args` | Extra CMake flags passed during `pip install` |
+| `[tool.scikit-build.cmake.define]` | CMake settings for the operators-only wheel build |
 
-The FMCW provider uses the SDK's Python Core and Visualization packages and
-nanobind 3.0.1. Build its CPython 3.12 stable ABI wheel inside the GA
-development container with:
+The wheel build uses the SDK's Python Core package and nanobind 3.0.1.
+Python app bindings also require the SDK's Visualization package. Build the
+CPython 3.12 stable ABI wheel inside the GA development container with:
 
 ```bash
 python3.12 -m pip wheel . --no-deps -w dist
