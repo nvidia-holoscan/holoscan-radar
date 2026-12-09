@@ -366,6 +366,11 @@ if(HOLOSCAN_RADAR_HAS_HSDK5_HOLOVIZ)
     find_program(RADAR_TEST_PYTHON python3 REQUIRED)
     if(HOLOSCAN_RADAR_HAS_X11)
         find_program(RADAR_XVFB_RUN xvfb-run REQUIRED)
+        set(RADAR_NATIVE_GUI_LAUNCHER ${RADAR_XVFB_RUN} -a)
+        if(HOLOSCAN_RADAR_TEST_NATIVE_DESKTOP)
+            set(RADAR_NATIVE_GUI_LAUNCHER ${RADAR_TEST_PYTHON}
+                ${PROJECT_SOURCE_DIR}/tests/gui/run_native_display.py)
+        endif()
     endif()
 endif()
 
@@ -451,12 +456,10 @@ function(radar_add_fmcw_workflow_checks application preset smoke_name)
             list(APPEND native_args --python)
         endif()
         add_test(NAME ${name}
-            COMMAND ${RADAR_TEST_PYTHON} ${PROJECT_SOURCE_DIR}/tests/gui/run_native_display.py
-                ${RADAR_TEST_PYTHON}
+            COMMAND ${RADAR_NATIVE_GUI_LAUNCHER} ${RADAR_TEST_PYTHON}
                 ${CMAKE_CURRENT_SOURCE_DIR}/check_fmcw_x11.py $<TARGET_FILE:${application}>
                 "${window_config}" ${native_args})
         set_tests_properties(${name} PROPERTIES
-            SKIP_RETURN_CODE 77
             LABELS "application;smoke;integration;visualization"
             RESOURCE_LOCK fmcw_gui TIMEOUT 60)
         if(language STREQUAL "python")
@@ -682,8 +685,7 @@ foreach(application IN ITEMS spotlight video_sar tiled_strip continuous_strip in
             set(gui_name "SarWindow_${application}_${language}_${presenter}")
             set(gui_launcher ${RADAR_XVFB_RUN} -a)
             if(presenter STREQUAL "native")
-                set(gui_launcher ${RADAR_TEST_PYTHON}
-                    ${PROJECT_SOURCE_DIR}/tests/gui/run_native_display.py)
+                set(gui_launcher ${RADAR_NATIVE_GUI_LAUNCHER})
             endif()
             add_test(NAME ${gui_name}
                 COMMAND ${gui_launcher} ${RADAR_TEST_PYTHON}
@@ -696,9 +698,6 @@ foreach(application IN ITEMS spotlight video_sar tiled_strip continuous_strip in
                 RESOURCE_LOCK fmcw_gui TIMEOUT 60
                 FIXTURES_REQUIRED sar_cphd
                 ENVIRONMENT "PYTHONPATH=${HOLOSCAN_RADAR_PYTHON_ROOT}:${HOLOSCAN_RADAR_SDK_PYTHON_SITE}")
-            if(presenter STREQUAL "native")
-                set_tests_properties(${gui_name} PROPERTIES SKIP_RETURN_CODE 77)
-            endif()
         endforeach()
     endforeach()
 endforeach()

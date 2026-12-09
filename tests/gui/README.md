@@ -21,17 +21,16 @@ the backend or cause CI to wait for input. The log must confirm the selected
 backend. Window lookup takes an atomic X11 tree/name snapshot to avoid racing
 short-lived native renderer discovery windows.
 
-X11 transport cases start private Xvfb servers. Native cases use the inherited
-`DISPLAY` and X11 authorization; the repository test wrapper disables the CLI
-dashboard-wide Xvfb server. Window tests share the `fmcw_gui` CTest
+Each GUI case starts its own Xvfb server. Window tests share the `fmcw_gui` CTest
 resource lock, so parallel CTest runs do not overlap these GPU window checks.
-They have a 30-second observation deadline and a 60-second CTest timeout.
-CUDA remains required. Native cases return CTest skip code 77 only when
-`DISPLAY` is empty or cannot be opened, after checking CUDA initialization and
-visible devices. Missing libraries, CUDA failures, Vulkan presentation errors,
-and application/probe failures remain test failures. Skips appear in JUnit;
-a native-display qualification run must execute all 28 native cases without skips
-on an unlocked desktop. An open but locked desktop is not classified as a missing display.
+They have a 30-second observation deadline and a 60-second CTest timeout. The
+existing SDK/CUDA/Vulkan and X11 dependencies remain required; there are no
+GPU-optional or renderer-failure skips.
+
+Configure with `-DHOLOSCAN_RADAR_TEST_NATIVE_DESKTOP=ON` to run the native cases
+on the inherited `DISPLAY` instead, for example on a workstation or for release
+QA. Disable any outer Xvfb wrapper (`--no-xvfb`). A display that cannot be opened
+is a failure, not a skip.
 
 Run the window tests inside the project container after building the applications
 and Python provider:
@@ -122,9 +121,8 @@ the probe verifies its pixels after each resize and checks the narrower timeline
 child extent. While the source is at EOF, the timeline must advance
 without either uploading or repainting the held image. C++ closes
 formation; Python exercises aspect fit and closes timeline. Native tests
-use the inherited desktop display and skip only when it cannot be opened.
-An accessible display must support CUDA/Vulkan presentation; renderer failures
-remain failures. The fixtures share the existing GUI resource lock.
+require a presentation-capable CUDA/Vulkan display and do not skip renderer
+failures. The fixtures share the existing GUI resource lock.
 
 Actual laptop-to-Thor SSH/X11 windows require a separate visual walkthrough of
 all 13 applications in both languages. Inspect text/overlay alignment, SAR

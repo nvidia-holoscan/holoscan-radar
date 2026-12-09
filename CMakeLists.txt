@@ -85,6 +85,8 @@ option(BUILD_SHARED_LIBS "Build Holoscan Radar libraries as shared libraries" ON
 # The dashboard enables integration checks that create separate build trees.
 option(HOLOSCAN_RADAR_TEST_PACKAGING "Test Debian and Python wheel artifacts" OFF)
 option(HOLOSCAN_RADAR_TEST_APP_BUILDS "Test application selection and execution through the CLI" OFF)
+option(HOLOSCAN_RADAR_TEST_NATIVE_DESKTOP
+    "Run native GUI tests on the invoking desktop display instead of private Xvfb servers" OFF)
 
 
 # ---------------------------------------------------------------------------
