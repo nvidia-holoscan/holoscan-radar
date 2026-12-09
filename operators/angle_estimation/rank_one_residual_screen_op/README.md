@@ -20,7 +20,7 @@ snapshot + baseline_aoa [+ is_valid] [+ live array_geometry]
   → snapshot_out + selected_idx [+ diagnostics]
 ```
 
-Declarations and parameter defaults: [rank_one_residual_screen_op.hpp](rank_one_residual_screen_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [rank_one_residual_screen_op.hpp](include/holoscan/radar/angle_estimation/rank_one_residual_screen_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

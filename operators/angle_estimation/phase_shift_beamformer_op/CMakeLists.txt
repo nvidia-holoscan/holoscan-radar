@@ -6,6 +6,7 @@ add_library(phase_shift_beamformer_op
 add_library(holoscan::phase_shift_beamformer_op ALIAS phase_shift_beamformer_op)
 
 target_include_directories(phase_shift_beamformer_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -25,6 +26,7 @@ install(TARGETS phase_shift_beamformer_op
 )
 
 include(GNUInstallDirs)
-install(FILES phase_shift_beamformer_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/angle_estimation
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

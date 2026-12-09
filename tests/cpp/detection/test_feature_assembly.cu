@@ -27,7 +27,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "detection/feature_assembly_op/feature_assembly_op.hpp"
+#include <holoscan/radar/detection/feature_assembly_op.hpp>
 #include "detection/feature_assembly_op/feature_assembly_stage.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"
 #include "radar_common/tensor/dlpack_buffer.hpp"

@@ -35,15 +35,15 @@
 #include <holoscan/threading/thread_placement.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
-#include "io/cphd_reader_op/playback_scheduler.hpp"
+#include <holoscan/radar/io/cphd_reader_op/playback_scheduler.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "io/cphd_reader_op/cphd_reader_op.hpp"
-#include "io/cphd_reader_op/host_read_ahead.hpp"
+#include <holoscan/radar/io/cphd_reader_op.hpp>
+#include <holoscan/radar/io/cphd_reader_op/host_read_ahead.hpp>
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "radar_common/sar/formation_hud.hpp"
 #include "utils/tensor_fixtures.hpp"
-#include "io/cphd_reader_op/cphd_file.hpp"
+#include <holoscan/radar/io/cphd_file.hpp>
 #include "io/cphd_fixture.hpp"  // NOLINT(build/include_subdir)
 
 namespace {

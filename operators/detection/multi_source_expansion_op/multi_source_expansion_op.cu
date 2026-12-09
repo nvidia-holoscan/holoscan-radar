@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "detection/multi_source_expansion_op/multi_source_expansion_op.hpp"
+#include <holoscan/radar/detection/multi_source_expansion_op.hpp>
 
 #include <cuda_runtime_api.h>
 

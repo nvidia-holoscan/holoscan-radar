@@ -4,8 +4,6 @@
 find_package(holoscan REQUIRED COMPONENTS core params_io)
 
 add_executable(multi_waveform multi_waveform.cpp)
-target_include_directories(multi_waveform PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators)
 target_link_libraries(multi_waveform PRIVATE
     holoscan::fmcw_range_processor_op
     holoscan::clutter_filter_op

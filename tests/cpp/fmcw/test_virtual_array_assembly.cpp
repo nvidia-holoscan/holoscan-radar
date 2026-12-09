@@ -30,8 +30,8 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "angle_estimation/beamscan_estimator_op/beamscan_estimator_op.hpp"
-#include "fmcw/virtual_array_assembly_op/virtual_array_assembly_op.hpp"
+#include <holoscan/radar/angle_estimation/beamscan_estimator_op.hpp>
+#include <holoscan/radar/fmcw/virtual_array_assembly_op.hpp>
 #include "radar_common/descriptors/angle_convention.hpp"
 #include "radar_common/descriptors/array_geometry.hpp"
 #include "radar_common/descriptors/enums.hpp"

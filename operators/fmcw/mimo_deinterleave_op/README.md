@@ -18,7 +18,7 @@ Use at the front of a uniform TDM-MIMO chain to convert the packed slow-time chi
 adc_cube → MIMODeinterleaveOp → FMCWRangeProcessorOp → [ClutterFilterOp] → FMCWDopplerProcessorOp → TDMDenseCompensationOp → VirtualArrayAssemblyOp
 ```
 
-Declarations and parameter defaults: [mimo_deinterleave_op.hpp](mimo_deinterleave_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [mimo_deinterleave_op.hpp](include/holoscan/radar/fmcw/mimo_deinterleave_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

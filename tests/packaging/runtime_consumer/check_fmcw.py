@@ -7,7 +7,6 @@ import re
 import subprocess
 import sys
 
-
 REPORT = re.compile(
     r"cluster \d+: \d+ pts, centroid range ([-+\d.]+) m, velocity "
     r"([-+\d.]+) m/s(?:, az ([-+\d.]+) rad, el ([-+\d.]+) rad)?"

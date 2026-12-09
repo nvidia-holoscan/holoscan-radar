@@ -5,6 +5,7 @@ add_library(sar_range_compression_op sar_range_compression_op.cu)
 add_library(holoscan::sar_range_compression_op ALIAS sar_range_compression_op)
 
 target_include_directories(sar_range_compression_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -23,6 +24,7 @@ install(TARGETS sar_range_compression_op
 )
 
 include(GNUInstallDirs)
-install(FILES sar_range_compression_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/sar
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

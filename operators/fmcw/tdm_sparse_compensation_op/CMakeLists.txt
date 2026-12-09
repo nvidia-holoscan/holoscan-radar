@@ -8,6 +8,7 @@ add_library(holoscan::tdm_sparse_compensation_op ALIAS
     tdm_sparse_compensation_op)
 
 target_include_directories(tdm_sparse_compensation_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -25,5 +26,7 @@ install(TARGETS tdm_sparse_compensation_op
     EXPORT holoscan_radar_targets)
 
 include(GNUInstallDirs)
-install(FILES tdm_sparse_compensation_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw)
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)

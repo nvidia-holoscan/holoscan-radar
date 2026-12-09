@@ -18,7 +18,7 @@ Use after dense TDM compensation or dense DDM demultiplexing to flatten TX/RX ma
 … → TDMDenseCompensationOp / DDMDenseDemultiplexOp → VirtualArrayAssemblyOp → CFARDetectorOp / SnapshotGatherOp / ⟨angle op⟩
 ```
 
-Declarations and parameter defaults: [virtual_array_assembly_op.hpp](virtual_array_assembly_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [virtual_array_assembly_op.hpp](include/holoscan/radar/fmcw/virtual_array_assembly_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

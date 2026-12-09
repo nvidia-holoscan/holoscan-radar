@@ -20,8 +20,8 @@
 
 #include "utils/fixture_completion.hpp"
 #include "detection/cfar_detector_op/cfar_alpha.hpp"
-#include "detection/cfar_detector_op/cfar_calibration.hpp"
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
+#include <holoscan/radar/detection/cfar_calibration.hpp>
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/test_extents.hpp"
 #include "utils/tensor_fixtures.hpp"

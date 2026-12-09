@@ -25,9 +25,9 @@
 #include <holoscan/core/port.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 
-#include "io/cphd_reader_op/collection_paths.hpp"
-#include "io/cphd_reader_op/playback_scheduler.hpp"
-#include "io/cphd_reader_op/host_read_ahead.hpp"
+#include <holoscan/radar/io/cphd_reader_op/collection_paths.hpp>
+#include <holoscan/radar/io/cphd_reader_op/playback_scheduler.hpp>
+#include <holoscan/radar/io/cphd_reader_op/host_read_ahead.hpp>
 #include "radar_common/descriptors/coordinate_frame.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"
 #include "radar_common/sar/formation_hud.hpp"

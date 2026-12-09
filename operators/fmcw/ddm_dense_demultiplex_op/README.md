@@ -18,7 +18,7 @@ Use after Doppler processing when a dense MIMO-DDM pipeline needs every TX-separ
 FMCWDopplerProcessorOp -> DDMDenseDemultiplexOp -> [DopplerNotchOp] -> VirtualArrayAssemblyOp
 ```
 
-Declarations and parameter defaults: [ddm_dense_demultiplex_op.hpp](ddm_dense_demultiplex_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [ddm_dense_demultiplex_op.hpp](include/holoscan/radar/fmcw/ddm_dense_demultiplex_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

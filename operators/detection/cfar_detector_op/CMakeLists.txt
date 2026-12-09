@@ -6,6 +6,7 @@ add_library(cfar_detector_op cfar_detector_op.cu cfar_alpha.cpp cfar_alpha_mc.cu
 add_library(holoscan::cfar_detector_op ALIAS cfar_detector_op)
 
 target_include_directories(cfar_detector_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -23,6 +24,7 @@ install(TARGETS cfar_detector_op
 )
 
 include(GNUInstallDirs)
-install(FILES cfar_detector_op.hpp cfar_calibration.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/detection
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

@@ -7,6 +7,7 @@ add_library(mimo_deinterleave_op
 add_library(holoscan::mimo_deinterleave_op ALIAS mimo_deinterleave_op)
 
 target_include_directories(mimo_deinterleave_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -24,6 +25,7 @@ install(TARGETS mimo_deinterleave_op
 )
 
 include(GNUInstallDirs)
-install(FILES mimo_deinterleave_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

@@ -28,7 +28,8 @@ holoscan-radar/
 │   ├── angle_estimation/           # Sparse estimators and dense beamforming
 │   └── fmcw/                       # FMCW signal-processing group
 │       └── <operator_name>/
-│           ├── <operator_name>.hpp / .cu   # Operator + stage kernel
+│           ├── include/holoscan/radar/fmcw/  # Public headers, installed under the same path
+│           ├── <operator_name>.cu          # Operator + stage kernel
 │           ├── <operator_name>_stage.hpp   # (stage header name varies)
 │           └── metadata.json       # Operator-level metadata
 ├── applications/

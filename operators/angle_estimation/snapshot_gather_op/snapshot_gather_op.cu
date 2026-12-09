@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "angle_estimation/snapshot_gather_op/snapshot_gather_op.hpp"
+#include <holoscan/radar/angle_estimation/snapshot_gather_op.hpp>
 
 #include <cuda/std/complex>
 #include <cuda_runtime_api.h>

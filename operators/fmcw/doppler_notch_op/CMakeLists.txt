@@ -5,6 +5,7 @@ add_library(doppler_notch_op doppler_notch_op.cu)
 add_library(holoscan::doppler_notch_op ALIAS doppler_notch_op)
 
 target_include_directories(doppler_notch_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -21,5 +22,7 @@ install(TARGETS doppler_notch_op
     EXPORT holoscan_radar_targets)
 
 include(GNUInstallDirs)
-install(FILES doppler_notch_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw)
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)

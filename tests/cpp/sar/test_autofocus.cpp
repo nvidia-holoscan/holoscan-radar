@@ -17,7 +17,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "radar_common/tensor/tensor_utils.hpp"
-#include "sar/autofocus_op/autofocus_op.hpp"
+#include <holoscan/radar/sar/autofocus_op.hpp>
 #include "sar/autofocus_phase_support.hpp"
 #include "utils/fixture_completion.hpp"
 #include "utils/tensor_fixtures.hpp"

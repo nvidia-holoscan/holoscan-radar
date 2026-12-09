@@ -21,7 +21,7 @@ SnapshotGatherOp.snapshot [+ is_valid]
     (or MVDREstimatorOp / MUSICEstimatorOp with spatial_smoothing)
 ```
 
-Declarations and parameter defaults: [subarray_selection_op.hpp](subarray_selection_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [subarray_selection_op.hpp](include/holoscan/radar/angle_estimation/subarray_selection_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

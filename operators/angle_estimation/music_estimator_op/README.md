@@ -19,7 +19,7 @@ Use after `SnapshotGatherOp` when closely spaced sources must be resolved and a 
   → SnapshotGatherOp → snapshot → MUSICEstimatorOp → aoa_estimates
 ```
 
-Declarations and parameter defaults: [music_estimator_op.hpp](music_estimator_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [music_estimator_op.hpp](include/holoscan/radar/angle_estimation/music_estimator_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

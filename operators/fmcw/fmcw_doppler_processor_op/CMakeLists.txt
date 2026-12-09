@@ -6,6 +6,7 @@ add_library(holoscan::fmcw_doppler_processor_op
     ALIAS fmcw_doppler_processor_op)
 
 target_include_directories(fmcw_doppler_processor_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -24,6 +25,7 @@ install(TARGETS fmcw_doppler_processor_op
 )
 
 include(GNUInstallDirs)
-install(FILES fmcw_doppler_processor_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

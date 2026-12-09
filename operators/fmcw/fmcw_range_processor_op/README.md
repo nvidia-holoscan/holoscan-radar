@@ -18,7 +18,7 @@ Use as the first spectral stage for real or complex FMCW ADC data when range pro
 adc_cube → FMCWRangeProcessorOp → [ClutterFilterOp] → FMCWDopplerProcessorOp
 ```
 
-Declarations and parameter defaults: [fmcw_range_processor_op.hpp](fmcw_range_processor_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [fmcw_range_processor_op.hpp](include/holoscan/radar/fmcw/fmcw_range_processor_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

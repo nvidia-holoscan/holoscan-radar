@@ -32,7 +32,7 @@
 #include <holoscan/time/realtime_clock.hpp>
 #include <holoscan/testing/operator_test_harness.hpp>
 
-#include "angle_estimation/beamscan_estimator_op/beamscan_estimator_op.hpp"
+#include <holoscan/radar/angle_estimation/beamscan_estimator_op.hpp>
 #include "angle_estimation/is_valid_mask.hpp"
 #include "radar_common/descriptors/angle_convention.hpp"
 #include "radar_common/descriptors/array_geometry.hpp"

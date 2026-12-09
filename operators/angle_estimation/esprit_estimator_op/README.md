@@ -19,7 +19,7 @@ Use after `SnapshotGatherOp` when a ULA, filled URA, or explicit shift-invariant
   → SnapshotGatherOp → snapshot → ESPRITEstimatorOp → aoa_estimates
 ```
 
-Declarations and parameter defaults: [esprit_estimator_op.hpp](esprit_estimator_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [esprit_estimator_op.hpp](include/holoscan/radar/angle_estimation/esprit_estimator_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

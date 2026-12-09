@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "sar/backprojection_op/backprojection_op.hpp"
+#include <holoscan/radar/sar/backprojection_op.hpp>
 
 #include <algorithm>
 #include <chrono>

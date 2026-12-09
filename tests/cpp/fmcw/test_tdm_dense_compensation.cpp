@@ -30,7 +30,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/tdm_dense_compensation_op/tdm_dense_compensation_op.hpp"
+#include <holoscan/radar/fmcw/tdm_dense_compensation_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "radar_common/descriptors/tx_schedule.hpp"

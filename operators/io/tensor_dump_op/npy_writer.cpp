@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "io/tensor_dump_op/npy_writer.hpp"
+#include <holoscan/radar/io/npy_writer.hpp>
 
 #include <dlpack/dlpack.h>
 

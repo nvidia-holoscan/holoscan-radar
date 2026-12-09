@@ -14,7 +14,7 @@
 
 #include <holoscan/testing/operator_test_harness.hpp>
 
-#include "fmcw/clutter_filter_op/clutter_filter_op.hpp"
+#include <holoscan/radar/fmcw/clutter_filter_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/fixture_completion.hpp"

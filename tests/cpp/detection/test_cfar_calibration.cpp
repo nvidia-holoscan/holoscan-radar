@@ -17,8 +17,8 @@
 #include <vector>
 
 #include "detection/cfar_detector_op/cfar_alpha.hpp"
-#include "detection/cfar_detector_op/cfar_calibration.hpp"
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
+#include <holoscan/radar/detection/cfar_calibration.hpp>
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
 
 namespace {
 namespace radar = holoscan::radar;

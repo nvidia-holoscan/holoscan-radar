@@ -39,8 +39,8 @@
 #include "applications/sar/autofocus/cpp/position_error_op.hpp"
 #include "applications/sar/autofocus/cpp/phase_resample_op.hpp"
 #include "applications/sar/autofocus/cpp/sharpness_report_op.hpp"
-#include "sar/autofocus_op/autofocus_op.hpp"
-#include "sar/phase_correction_op/phase_correction_op.hpp"
+#include <holoscan/radar/sar/autofocus_op.hpp>
+#include <holoscan/radar/sar/phase_correction_op.hpp>
 
 namespace nb = nanobind;
 namespace authoring = holoscan::authoring;

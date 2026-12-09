@@ -19,7 +19,7 @@ rd_maps / rda_cube / power_map -> CFARDetectorOp
   -> detection_idx + detection_score + noise_estimate [ + detection_mask ]
 ```
 
-Declarations and parameter defaults: [cfar_detector_op.hpp](cfar_detector_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [cfar_detector_op.hpp](include/holoscan/radar/detection/cfar_detector_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

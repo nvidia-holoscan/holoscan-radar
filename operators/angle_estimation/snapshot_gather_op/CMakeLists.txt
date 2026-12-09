@@ -5,6 +5,7 @@ add_library(snapshot_gather_op snapshot_gather_op.cu)
 add_library(holoscan::snapshot_gather_op ALIAS snapshot_gather_op)
 
 target_include_directories(snapshot_gather_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -20,6 +21,7 @@ install(TARGETS snapshot_gather_op
 )
 
 include(GNUInstallDirs)
-install(FILES snapshot_gather_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/angle_estimation
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

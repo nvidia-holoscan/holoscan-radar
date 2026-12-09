@@ -13,7 +13,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "detection/detection_reduction_op/detection_reduction_op_impl.cuh"
+#include "holoscan/radar/detection/detection_reduction_op_impl.cuh"
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/test_extents.hpp"
 #include "utils/tensor_fixtures.hpp"

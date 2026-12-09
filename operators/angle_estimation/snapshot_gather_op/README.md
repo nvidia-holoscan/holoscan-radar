@@ -19,7 +19,7 @@ rd_maps (per-channel) + CFARDetectorOp.detection_idx
   → SnapshotGatherOp → ⟨sparse angle estimator⟩.snapshot  [+ is_valid]
 ```
 
-Declarations and parameter defaults: [snapshot_gather_op.hpp](snapshot_gather_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [snapshot_gather_op.hpp](include/holoscan/radar/angle_estimation/snapshot_gather_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

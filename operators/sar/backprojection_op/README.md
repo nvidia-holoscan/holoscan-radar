@@ -13,7 +13,7 @@ Accumulate complex SAR images from weighted range profiles and 3-D pulse geometr
 
 Use after aperture management to form a monostatic image on a SampleGeometry lattice or explicit sample points. Reset geometry gives independent images; scroll geometry retains overlapping image rows as the window advances. Choose a backend statically and provide the phase-reference frequency matching range compression.
 
-Declarations and parameter defaults: [backprojection_op.hpp](backprojection_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [backprojection_op.hpp](include/holoscan/radar/sar/backprojection_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

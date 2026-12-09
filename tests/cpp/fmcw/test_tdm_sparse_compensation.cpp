@@ -19,7 +19,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/tdm_sparse_compensation_op/tdm_sparse_compensation_op.hpp"
+#include <holoscan/radar/fmcw/tdm_sparse_compensation_op.hpp>
 #include "fmcw/tdm_sparse_compensation_op/tdm_sparse_compensation_stage.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "radar_common/dsp/mimo_coherent_compensation_stage.hpp"

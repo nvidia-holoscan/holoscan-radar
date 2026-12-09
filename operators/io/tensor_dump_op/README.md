@@ -13,7 +13,7 @@ Write an arbitrary device tensor to a NumPy or raw file for diagnosis.
 
 Use this sink to inspect an intermediate tensor or formed image during development. It copies device data to host and writes synchronously; use every_n or max_files to limit file cost. It is deliberately untemplated because it accepts any dtype.
 
-Declarations and parameter defaults: [tensor_dump_op.hpp](tensor_dump_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [tensor_dump_op.hpp](include/holoscan/radar/io/tensor_dump_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

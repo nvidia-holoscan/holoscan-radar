@@ -5,7 +5,6 @@ find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
 
 add_executable(autofocus autofocus.cpp)
 target_include_directories(autofocus PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators
     ${PROJECT_SOURCE_DIR}/operators/common
     ${PROJECT_SOURCE_DIR}/applications/common)
 target_link_libraries(autofocus PRIVATE

@@ -17,7 +17,7 @@
 #include "utils/fixture_completion.hpp"
 #include "radar_common/sar/formation_hud.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
-#include "sar/backprojection_op/backprojection_op.hpp"
+#include <holoscan/radar/sar/backprojection_op.hpp>
 #include "radar_schemas/sample_geometry_bridge.hpp"
 #include "utils/tensor_fixtures.hpp"
 

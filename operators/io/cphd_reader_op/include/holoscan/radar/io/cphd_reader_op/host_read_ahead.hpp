@@ -10,7 +10,7 @@
 #include <stdexcept>
 #include <utility>
 
-#include "io/cphd_reader_op/playback_scheduler.hpp"
+#include <holoscan/radar/io/cphd_reader_op/playback_scheduler.hpp>
 
 namespace holoscan::radar::cphd {
 

@@ -18,7 +18,7 @@ Use after TDM deinterleave plus range/Doppler processing when the complete dense
 ... -> FMCWDopplerProcessorOp -> TDMDenseCompensationOp -> VirtualArrayAssemblyOp
 ```
 
-Declarations and parameter defaults: [tdm_dense_compensation_op.hpp](tdm_dense_compensation_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [tdm_dense_compensation_op.hpp](include/holoscan/radar/fmcw/tdm_dense_compensation_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

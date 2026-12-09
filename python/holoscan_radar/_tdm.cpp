@@ -26,7 +26,7 @@
 #include "radar_app/fmcw/mimo_sources.hpp"
 #include "radar_app/report/report_ops.hpp"
 #include "python/holoscan_radar/viz_bindings.hpp"
-#include "fmcw/doppler_notch_op/doppler_notch_op.hpp"
+#include <holoscan/radar/fmcw/doppler_notch_op.hpp>
 
 namespace holoscan::config {
 template <>

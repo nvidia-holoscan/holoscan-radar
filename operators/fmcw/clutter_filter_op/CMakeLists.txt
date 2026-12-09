@@ -5,6 +5,7 @@ add_library(clutter_filter_op clutter_filter_op.cu)
 add_library(holoscan::clutter_filter_op ALIAS clutter_filter_op)
 
 target_include_directories(clutter_filter_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -23,6 +24,7 @@ install(TARGETS clutter_filter_op
 )
 
 include(GNUInstallDirs)
-install(FILES clutter_filter_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

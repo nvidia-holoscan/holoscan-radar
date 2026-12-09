@@ -26,7 +26,7 @@
 #include <vector>
 
 #include "detection/cfar_detector_op/cfar_alpha.hpp"
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
 #include "radar_common/tensor/detail/matx_views.hpp"
 
 namespace holoscan::radar::detail {

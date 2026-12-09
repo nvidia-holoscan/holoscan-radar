@@ -38,11 +38,11 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
-#include "fmcw/clutter_filter_op/clutter_filter_op.hpp"
-#include "fmcw/fmcw_doppler_processor_op/fmcw_doppler_processor_op.hpp"
-#include "fmcw/fmcw_range_doppler_processor_op/fmcw_range_doppler_processor_op.hpp"
-#include "fmcw/fmcw_range_processor_op/fmcw_range_processor_op.hpp"
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
+#include <holoscan/radar/fmcw/clutter_filter_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_doppler_processor_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_range_doppler_processor_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_range_processor_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"

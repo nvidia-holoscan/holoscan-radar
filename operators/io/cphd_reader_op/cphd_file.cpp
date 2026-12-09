@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "io/cphd_reader_op/cphd_file.hpp"
+#include <holoscan/radar/io/cphd_file.hpp>
 
 #include <tinyxml2.h>
 

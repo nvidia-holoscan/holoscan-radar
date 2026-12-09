@@ -8,6 +8,7 @@ add_library(tensor_dump_op tensor_dump_op.cu npy_writer.cpp)
 add_library(holoscan::tensor_dump_op ALIAS tensor_dump_op)
 
 target_include_directories(tensor_dump_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -23,6 +24,7 @@ install(TARGETS tensor_dump_op
 )
 
 include(GNUInstallDirs)
-install(FILES tensor_dump_op.hpp npy_writer.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/io
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

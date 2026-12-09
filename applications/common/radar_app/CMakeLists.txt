@@ -23,6 +23,17 @@ endif()
 target_include_directories(radar_app INTERFACE
     $<BUILD_INTERFACE:${_radar_source_root}/applications/common>)
 
+# Shared app configs include operator codecs without using the operator
+# libraries. The installed package keeps those headers under one include root;
+# in-tree builds expose each operator's include/ folder instead.
+if(NOT DEFINED RADAR_SOURCE_ROOT)
+    file(GLOB _radar_operator_include_dirs LIST_DIRECTORIES true CONFIGURE_DEPENDS
+        "${_radar_source_root}/operators/*/*_op/include")
+    target_include_directories(radar_app INTERFACE
+        "$<BUILD_INTERFACE:${_radar_operator_include_dirs}>")
+    unset(_radar_operator_include_dirs)
+endif()
+
 target_link_libraries(radar_app INTERFACE
     holoscan::core
     holoscan::radar_common

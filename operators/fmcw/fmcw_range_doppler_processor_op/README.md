@@ -18,7 +18,7 @@ Use when range compression, optional clutter suppression, and Doppler processing
 adc_cube → FMCWRangeDopplerProcessorOp → rd_maps
 ```
 
-Declarations and parameter defaults: [fmcw_range_doppler_processor_op.hpp](fmcw_range_doppler_processor_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [fmcw_range_doppler_processor_op.hpp](include/holoscan/radar/fmcw/fmcw_range_doppler_processor_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

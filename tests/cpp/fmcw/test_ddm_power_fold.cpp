@@ -16,7 +16,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/ddm_power_fold_op/ddm_power_fold_op.hpp"
+#include <holoscan/radar/fmcw/ddm_power_fold_op.hpp>
 #include "radar_common/dsp/mimo_coherent_compensation_stage.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/tensor_fixtures.hpp"

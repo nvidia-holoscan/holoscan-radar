@@ -18,7 +18,7 @@ Use after Doppler processing or dense DDM demultiplexing when a known physical r
 rd_maps + velocity_bins -> DopplerNotchOp -> rd_maps_out
 ```
 
-Declarations and parameter defaults: [doppler_notch_op.hpp](doppler_notch_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [doppler_notch_op.hpp](include/holoscan/radar/fmcw/doppler_notch_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

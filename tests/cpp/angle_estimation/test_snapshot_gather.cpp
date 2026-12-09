@@ -21,7 +21,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "angle_estimation/snapshot_gather_op/snapshot_gather_op.hpp"
+#include <holoscan/radar/angle_estimation/snapshot_gather_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"

@@ -19,7 +19,7 @@ SnapshotGatherOp.snapshot [+ is_valid] → BeamscanEstimatorOp
   → aoa_estimates [+ angle_spectrum] → FeatureAssemblyOp
 ```
 
-Declarations and parameter defaults: [beamscan_estimator_op.hpp](beamscan_estimator_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [beamscan_estimator_op.hpp](include/holoscan/radar/angle_estimation/beamscan_estimator_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

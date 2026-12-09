@@ -5,6 +5,7 @@ add_library(ddm_power_fold_op ddm_power_fold_op.cu)
 add_library(holoscan::ddm_power_fold_op ALIAS ddm_power_fold_op)
 
 target_include_directories(ddm_power_fold_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 target_link_libraries(ddm_power_fold_op PUBLIC
@@ -16,5 +17,7 @@ holoscan_radar_set_library_properties(ddm_power_fold_op)
 install(TARGETS ddm_power_fold_op
     EXPORT holoscan_radar_targets)
 include(GNUInstallDirs)
-install(FILES ddm_power_fold_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw)
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)

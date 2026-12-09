@@ -5,6 +5,7 @@ add_library(cluster_dbscan_op cluster_dbscan_op.cu)
 add_library(holoscan::cluster_dbscan_op ALIAS cluster_dbscan_op)
 
 target_include_directories(cluster_dbscan_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -20,6 +21,7 @@ install(TARGETS cluster_dbscan_op
 )
 
 include(GNUInstallDirs)
-install(FILES cluster_dbscan_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/clustering
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

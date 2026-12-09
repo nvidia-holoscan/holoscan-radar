@@ -59,11 +59,11 @@
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "sar/autofocus_phase_support.hpp"
 #include "autofocus/cpp/phase_resample_op.hpp"
-#include "io/cphd_reader_op/cphd_reader_op.hpp"
-#include "sar/aperture_manager_op/aperture_manager_op.hpp"
-#include "sar/autofocus_op/autofocus_op.hpp"
-#include "sar/backprojection_op/backprojection_op.hpp"
-#include "sar/phase_correction_op/phase_correction_op.hpp"
+#include <holoscan/radar/io/cphd_reader_op.hpp>
+#include <holoscan/radar/sar/aperture_manager_op.hpp>
+#include <holoscan/radar/sar/autofocus_op.hpp>
+#include <holoscan/radar/sar/backprojection_op.hpp>
+#include <holoscan/radar/sar/phase_correction_op.hpp>
 #include "utils/tensor_fixtures.hpp"
 
 namespace {

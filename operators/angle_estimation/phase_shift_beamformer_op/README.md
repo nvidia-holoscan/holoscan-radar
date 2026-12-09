@@ -19,7 +19,7 @@ rd_maps → PhaseShiftBeamformerOp → rda_cube → CFARDetectorOp.rd_maps
                               └──→ az_grid / el_grid → FeatureAssemblyOp
 ```
 
-Declarations and parameter defaults: [phase_shift_beamformer_op.hpp](phase_shift_beamformer_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [phase_shift_beamformer_op.hpp](include/holoscan/radar/angle_estimation/phase_shift_beamformer_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

@@ -18,7 +18,7 @@ Use before `CFARDetectorOp` in detect-before-demultiplex DDM with a linear integ
 pre-demux rd_maps -> DDMPowerFoldOp -> CFARDetectorOp -> DDMSparseDemultiplexOp
 ```
 
-Declarations and parameter defaults: [ddm_power_fold_op.hpp](ddm_power_fold_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [ddm_power_fold_op.hpp](include/holoscan/radar/fmcw/ddm_power_fold_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

@@ -19,7 +19,7 @@ Use after `SnapshotGatherOp` for gridless multi-source estimation on a uniform l
   → SnapshotGatherOp → snapshot → RootMUSICEstimatorOp → aoa_estimates
 ```
 
-Declarations and parameter defaults: [root_music_estimator_op.hpp](root_music_estimator_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [root_music_estimator_op.hpp](include/holoscan/radar/angle_estimation/root_music_estimator_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

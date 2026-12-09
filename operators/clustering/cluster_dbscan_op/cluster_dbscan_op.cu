@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "clustering/cluster_dbscan_op/cluster_dbscan_op.hpp"
+#include <holoscan/radar/clustering/cluster_dbscan_op.hpp>
 
 #include <cuda_runtime_api.h>
 

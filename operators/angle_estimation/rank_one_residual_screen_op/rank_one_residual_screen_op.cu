@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "angle_estimation/rank_one_residual_screen_op/rank_one_residual_screen_op.hpp"
+#include <holoscan/radar/angle_estimation/rank_one_residual_screen_op.hpp>
 
 #include <cuda/std/complex>
 #include <cuda_runtime_api.h>

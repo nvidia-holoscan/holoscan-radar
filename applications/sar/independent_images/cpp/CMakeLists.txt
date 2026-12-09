@@ -5,7 +5,6 @@ find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
 
 add_executable(independent_images independent_images.cpp)
 target_include_directories(independent_images PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators
     ${PROJECT_SOURCE_DIR}/operators/common
     ${PROJECT_SOURCE_DIR}/applications/common)
 target_link_libraries(independent_images PRIVATE

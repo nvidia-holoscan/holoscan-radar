@@ -7,6 +7,7 @@ add_library(ddm_sparse_demultiplex_op
 add_library(holoscan::ddm_sparse_demultiplex_op ALIAS
     ddm_sparse_demultiplex_op)
 target_include_directories(ddm_sparse_demultiplex_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 target_link_libraries(ddm_sparse_demultiplex_op
@@ -20,5 +21,7 @@ holoscan_radar_set_library_properties(ddm_sparse_demultiplex_op)
 install(TARGETS ddm_sparse_demultiplex_op
     EXPORT holoscan_radar_targets)
 include(GNUInstallDirs)
-install(FILES ddm_sparse_demultiplex_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/fmcw)
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+)

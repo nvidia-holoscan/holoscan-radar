@@ -6,6 +6,7 @@ add_library(detection_reduction_op detection_reduction_op.cu)
 add_library(holoscan::detection_reduction_op ALIAS detection_reduction_op)
 
 target_include_directories(detection_reduction_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -22,9 +23,7 @@ install(TARGETS detection_reduction_op
 )
 
 include(GNUInstallDirs)
-install(FILES
-    detection_reduction_op.hpp
-    detection_reduction_op_impl.cuh
-    detection_reduction_stage.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/detection
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

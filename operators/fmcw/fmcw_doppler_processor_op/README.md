@@ -18,7 +18,7 @@ Use after range compression and optional clutter filtering to transform slow-tim
 FMCWRangeProcessorOp → [ClutterFilterOp] → FMCWDopplerProcessorOp → rd_maps
 ```
 
-Declarations and parameter defaults: [fmcw_doppler_processor_op.hpp](fmcw_doppler_processor_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [fmcw_doppler_processor_op.hpp](include/holoscan/radar/fmcw/fmcw_doppler_processor_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

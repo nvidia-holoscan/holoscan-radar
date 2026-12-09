@@ -18,7 +18,7 @@ Use between range compression and the Doppler FFT for SISO, SIMO, or deinterleav
 FMCWRangeProcessorOp → ClutterFilterOp → FMCWDopplerProcessorOp
 ```
 
-Declarations and parameter defaults: [clutter_filter_op.hpp](clutter_filter_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [clutter_filter_op.hpp](include/holoscan/radar/fmcw/clutter_filter_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

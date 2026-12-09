@@ -4,7 +4,6 @@
 find_package(holoscan REQUIRED COMPONENTS core params_io)
 
 add_executable(mimo_ddm mimo_ddm.cpp)
-target_include_directories(mimo_ddm PRIVATE ${PROJECT_SOURCE_DIR}/operators)
 target_link_libraries(mimo_ddm PRIVATE
     holoscan::fmcw_range_processor_op
     holoscan::fmcw_doppler_processor_op

@@ -5,7 +5,6 @@ find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
 
 add_executable(continuous_strip continuous_strip.cpp)
 target_include_directories(continuous_strip PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators
     ${PROJECT_SOURCE_DIR}/operators/common
     ${PROJECT_SOURCE_DIR}/applications/common)
 target_link_libraries(continuous_strip PRIVATE

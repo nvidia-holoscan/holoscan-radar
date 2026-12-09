@@ -13,7 +13,7 @@ Estimate and remove a residual, scene-common phase error along the azimuth axis 
 
 Use when a formed image is defocused by a residual phase the geometry model did not capture. This is a separate, omittable stage rather than a mode inside image formation, and it is off by default. Correcting in-image is only meaningful when the product is itself slow-time-conjugate (a slow-time-conjugate grid); on a ground or DEM product the estimate instead reaches formation through `PhaseCorrectionOp` on a replayed aperture (the estimation/reformation path). Input and output image names differ because HSDK 5 requires unique port names.
 
-Declarations and parameter defaults: [autofocus_op.hpp](autofocus_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [autofocus_op.hpp](include/holoscan/radar/sar/autofocus_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

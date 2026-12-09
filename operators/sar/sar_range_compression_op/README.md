@@ -13,7 +13,7 @@ Window and inverse-transform CPHD phase history into centered differential-range
 
 Use after CPHD ingress or any producer of frequency-domain SAR phase history. The inverse transform, leading ifftshift, and output fftshift preserve the centred range convention needed by backprojection; a waveform supplies the optional physical range axis.
 
-Declarations and parameter defaults: [sar_range_compression_op.hpp](sar_range_compression_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [sar_range_compression_op.hpp](include/holoscan/radar/sar/sar_range_compression_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

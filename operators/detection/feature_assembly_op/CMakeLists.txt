@@ -5,6 +5,7 @@ add_library(feature_assembly_op feature_assembly_op.cu)
 add_library(holoscan::feature_assembly_op ALIAS feature_assembly_op)
 
 target_include_directories(feature_assembly_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -20,6 +21,7 @@ install(TARGETS feature_assembly_op
 )
 
 include(GNUInstallDirs)
-install(FILES feature_assembly_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/detection
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

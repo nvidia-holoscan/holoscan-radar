@@ -18,7 +18,7 @@ Use after `FeatureAssemblyOp` when detections should be grouped by density in a 
 FeatureAssemblyOp.points → ClusterDBSCANOp → labels (+ sizes) → DetectionReductionOp
 ```
 
-Declarations and parameter defaults: [cluster_dbscan_op.hpp](cluster_dbscan_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [cluster_dbscan_op.hpp](include/holoscan/radar/clustering/cluster_dbscan_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

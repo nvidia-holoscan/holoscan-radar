@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "io/tensor_dump_op/tensor_dump_op.hpp"
+#include <holoscan/radar/io/tensor_dump_op.hpp>
 
 #include <cuda_runtime_api.h>
 
@@ -18,7 +18,7 @@
 #include <holoscan/core/expected_macros.hpp>
 #include <holoscan/logger/logger.hpp>
 
-#include "io/tensor_dump_op/npy_writer.hpp"
+#include <holoscan/radar/io/npy_writer.hpp>
 #include "io/tensor_dump_op/output_paths.hpp"
 #include "radar_common/sdk/override_param.hpp"
 #include "radar_common/sdk/tensor_io.hpp"

@@ -20,7 +20,7 @@
 #include <holoscan/core/port.hpp>
 #include <holoscan/core/temporal_contract.hpp>
 
-#include "fmcw/virtual_array_assembly_op/virtual_array_assembly_stage.hpp"
+#include <holoscan/radar/fmcw/virtual_array_assembly_op/virtual_array_assembly_stage.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"
 #include "radar_schemas/array_geometry_bridge.hpp"

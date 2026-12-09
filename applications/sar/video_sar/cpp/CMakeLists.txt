@@ -5,7 +5,6 @@ find_package(holoscan 5.1 CONFIG REQUIRED COMPONENTS core visualization)
 
 add_executable(video_sar video_sar.cpp)
 target_include_directories(video_sar PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators
     ${PROJECT_SOURCE_DIR}/operators/common
     ${PROJECT_SOURCE_DIR}/applications/common)
 target_link_libraries(video_sar PRIVATE

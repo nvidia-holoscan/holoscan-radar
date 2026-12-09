@@ -20,7 +20,7 @@ labels + detection_idx + points
                          → reduced_points (optional)
 ```
 
-Declarations and parameter defaults: [detection_reduction_op.hpp](detection_reduction_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [detection_reduction_op.hpp](include/holoscan/radar/detection/detection_reduction_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

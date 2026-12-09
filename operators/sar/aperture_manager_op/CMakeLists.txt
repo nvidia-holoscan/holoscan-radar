@@ -5,6 +5,7 @@ add_library(aperture_manager_op aperture_manager_op.cpp)
 add_library(holoscan::aperture_manager_op ALIAS aperture_manager_op)
 
 target_include_directories(aperture_manager_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -22,6 +23,7 @@ install(TARGETS aperture_manager_op
 )
 
 include(GNUInstallDirs)
-install(FILES aperture_manager_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/sar
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

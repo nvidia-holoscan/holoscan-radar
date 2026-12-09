@@ -25,7 +25,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/mimo_deinterleave_op/mimo_deinterleave_op.hpp"
+#include <holoscan/radar/fmcw/mimo_deinterleave_op.hpp>
 #include "radar_common/descriptors/tx_schedule.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/tensor_fixtures.hpp"

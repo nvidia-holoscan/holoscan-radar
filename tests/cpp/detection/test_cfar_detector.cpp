@@ -41,8 +41,8 @@
 
 #include "utils/fixture_completion.hpp"
 #include "detection/cfar_detector_op/cfar_alpha.hpp"
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
-#include "detection/feature_assembly_op/feature_assembly_op.hpp"
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
+#include <holoscan/radar/detection/feature_assembly_op.hpp>
 #include "radar_common/sdk/tensor_io.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
 #include "utils/integration_graph_utils.hpp"

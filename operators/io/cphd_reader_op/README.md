@@ -18,7 +18,7 @@ Read one selected CPHD channel and emit device phase history with its pulse geom
 
 Use this source for recorded monostatic CPHD collections. It decodes selected pulse ranges and channels and keeps the collection boundary on the final batch so a downstream aperture manager can flush before the next collection begins.
 
-Declarations and parameter defaults: [cphd_reader_op.hpp](cphd_reader_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [cphd_reader_op.hpp](include/holoscan/radar/io/cphd_reader_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

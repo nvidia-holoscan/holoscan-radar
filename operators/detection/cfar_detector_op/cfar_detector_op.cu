@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "detection/cfar_detector_op/cfar_detector_op.hpp"
+#include <holoscan/radar/detection/cfar_detector_op.hpp>
 
 #include <cuda_runtime_api.h>
 
@@ -21,7 +21,7 @@
 #include <holoscan/logger/logger.hpp>
 
 #include "detection/cfar_detector_op/cfar_alpha.hpp"
-#include "detection/cfar_detector_op/cfar_calibration.hpp"
+#include <holoscan/radar/detection/cfar_calibration.hpp>
 #include "detection/cfar_detector_op/cfar_compact.cuh"
 #include "detection/cfar_detector_op/cfar_stage.hpp"
 #include "detection/cfar_detector_op/nci_plan.hpp"

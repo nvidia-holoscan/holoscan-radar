@@ -20,7 +20,7 @@ CFARDetectorOp.detection_idx (+ detection_score) → FeatureAssemblyOp → point
 ⟨scan-grid tensor source⟩.az_grid / el_grid → FeatureAssemblyOp  (dense RDA; tokens az / el)
 ```
 
-Declarations and parameter defaults: [feature_assembly_op.hpp](feature_assembly_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [feature_assembly_op.hpp](include/holoscan/radar/detection/feature_assembly_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

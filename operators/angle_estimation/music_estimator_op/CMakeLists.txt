@@ -6,6 +6,7 @@ add_library(music_estimator_op
 add_library(holoscan::music_estimator_op ALIAS music_estimator_op)
 
 target_include_directories(music_estimator_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -27,6 +28,7 @@ install(TARGETS music_estimator_op
 )
 
 include(GNUInstallDirs)
-install(FILES music_estimator_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/angle_estimation
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

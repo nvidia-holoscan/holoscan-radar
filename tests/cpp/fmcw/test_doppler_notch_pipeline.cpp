@@ -25,10 +25,10 @@
 #include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
-#include "fmcw/ddm_dense_demultiplex_op/ddm_dense_demultiplex_op.hpp"
-#include "fmcw/doppler_notch_op/doppler_notch_op.hpp"
-#include "fmcw/fmcw_doppler_processor_op/fmcw_doppler_processor_op.hpp"
-#include "fmcw/fmcw_range_processor_op/fmcw_range_processor_op.hpp"
+#include <holoscan/radar/fmcw/ddm_dense_demultiplex_op.hpp>
+#include <holoscan/radar/fmcw/doppler_notch_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_doppler_processor_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_range_processor_op.hpp>
 #include "radar_common/descriptors/ddm_code_descriptor.hpp"
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"

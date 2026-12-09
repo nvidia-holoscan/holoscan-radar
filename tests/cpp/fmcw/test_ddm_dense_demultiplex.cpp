@@ -45,8 +45,8 @@
 #include <holoscan/time/realtime_clock.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/ddm_dense_demultiplex_op/ddm_dense_demultiplex_op.hpp"
-#include "fmcw/fmcw_doppler_processor_op/fmcw_doppler_processor_op.hpp"
+#include <holoscan/radar/fmcw/ddm_dense_demultiplex_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_doppler_processor_op.hpp>
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "radar_common/dsp/mimo_coherent_compensation_stage.hpp"
 #include "radar_common/math/constants.hpp"

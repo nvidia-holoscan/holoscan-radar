@@ -25,6 +25,7 @@ add_library(cphd_reader_op
 add_library(holoscan::cphd_reader_op ALIAS cphd_reader_op)
 
 target_include_directories(cphd_reader_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -44,13 +45,7 @@ install(TARGETS cphd_reader_op
 )
 
 include(GNUInstallDirs)
-install(FILES cphd_reader_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/io
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
-# The operator header includes these as "io/cphd_reader_op/<file>"; installing
-# them elsewhere leaves an installed header that cannot compile.
-install(FILES collection_paths.hpp host_read_ahead.hpp playback_scheduler.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/io/cphd_reader_op
-)
-install(FILES cphd_file.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/io)

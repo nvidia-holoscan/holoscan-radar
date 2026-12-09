@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "fmcw/clutter_filter_op/clutter_filter_op.hpp"
+#include <holoscan/radar/fmcw/clutter_filter_op.hpp>
 
 #include <cuda_runtime_api.h>
 

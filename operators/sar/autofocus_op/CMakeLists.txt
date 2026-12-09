@@ -5,6 +5,7 @@ add_library(autofocus_op autofocus_op.cu)
 add_library(holoscan::autofocus_op ALIAS autofocus_op)
 
 target_include_directories(autofocus_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -23,6 +24,7 @@ install(TARGETS autofocus_op
 )
 
 include(GNUInstallDirs)
-install(FILES autofocus_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/sar
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

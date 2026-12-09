@@ -17,8 +17,8 @@
 #include <holoscan/config/io.hpp>
 #include <holoscan/params/config.hpp>
 
-#include "detection/cfar_detector_op/cfar_calibration.hpp"
-#include "detection/cfar_detector_op/params_config.hpp"
+#include <holoscan/radar/detection/cfar_calibration.hpp>
+#include <holoscan/radar/detection/cfar_detector_op/params_config.hpp>
 
 namespace nb = nanobind;
 namespace radar = holoscan::radar;

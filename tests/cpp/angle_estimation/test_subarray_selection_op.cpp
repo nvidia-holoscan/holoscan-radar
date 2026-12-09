@@ -42,8 +42,8 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "angle_estimation/beamscan_estimator_op/beamscan_estimator_op.hpp"
-#include "angle_estimation/subarray_selection_op/subarray_selection_op.hpp"
+#include <holoscan/radar/angle_estimation/beamscan_estimator_op.hpp>
+#include <holoscan/radar/angle_estimation/subarray_selection_op.hpp>
 #include "radar_common/descriptors/array_geometry.hpp"
 #include "radar_common/descriptors/array_geometry_tensor.hpp"
 #include "radar_common/sdk/tensor_io.hpp"

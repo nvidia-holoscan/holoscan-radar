@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-#include "io/cphd_reader_op/cphd_reader_op.hpp"
+#include <holoscan/radar/io/cphd_reader_op.hpp>
 
 #include <cuda_runtime_api.h>
 
@@ -28,7 +28,7 @@
 #include <holoscan/logger/logger.hpp>
 
 #include "io/cphd_reader_op/cphd_cf8_decode.hpp"
-#include "io/cphd_reader_op/cphd_file.hpp"
+#include <holoscan/radar/io/cphd_file.hpp>
 #include "radar_common/sdk/tensor_io.hpp"
 #include "radar_common/tensor/max_byte_span.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"

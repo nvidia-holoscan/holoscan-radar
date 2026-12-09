@@ -18,7 +18,7 @@ Use after CFAR on uncompensated TDM maps to gather, phase-correct, and assemble 
 rd_maps + detection_idx + optional fold_idx -> TDMSparseCompensationOp -> snapshot + geometry -> angle estimator
 ```
 
-Declarations and parameter defaults: [tdm_sparse_compensation_op.hpp](tdm_sparse_compensation_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [tdm_sparse_compensation_op.hpp](include/holoscan/radar/fmcw/tdm_sparse_compensation_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

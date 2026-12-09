@@ -20,9 +20,9 @@
 #include <holoscan/holoscan.hpp>
 #include <holoscan/test/test_harness.hpp>
 
-#include "fmcw/clutter_filter_op/clutter_filter_op.hpp"
-#include "fmcw/fmcw_doppler_processor_op/fmcw_doppler_processor_op.hpp"
-#include "fmcw/fmcw_range_processor_op/fmcw_range_processor_op.hpp"
+#include <holoscan/radar/fmcw/clutter_filter_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_doppler_processor_op.hpp>
+#include <holoscan/radar/fmcw/fmcw_range_processor_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "utils/bin_model.hpp"

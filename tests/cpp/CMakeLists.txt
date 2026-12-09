@@ -175,6 +175,7 @@ radar_add_test(integration/test_sar_autofocus_graph
     holoscan::aperture_manager_op
     holoscan::autofocus_op
     holoscan::backprojection_op
+    holoscan::cphd_reader_op
     holoscan::phase_correction_op)
 # The retain/reform cases drive the autofocus app's own azimuth-to-pulse
 # resampler. Reimplementing it here would assert against a copy, so the app

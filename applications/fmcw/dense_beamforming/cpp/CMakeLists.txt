@@ -4,8 +4,6 @@
 find_package(holoscan REQUIRED COMPONENTS core params_io)
 
 add_executable(dense_beamforming dense_beamforming.cpp)
-target_include_directories(dense_beamforming PRIVATE
-    ${PROJECT_SOURCE_DIR}/operators)
 target_link_libraries(dense_beamforming PRIVATE
     holoscan::fmcw_range_processor_op
     holoscan::clutter_filter_op

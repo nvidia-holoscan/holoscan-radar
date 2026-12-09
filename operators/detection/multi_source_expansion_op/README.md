@@ -21,7 +21,7 @@ selected_idx + resolved_aoa + doa_multi + source_count
   → detection_idx_out + aoa_estimates_out
 ```
 
-Declarations and parameter defaults: [multi_source_expansion_op.hpp](multi_source_expansion_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [multi_source_expansion_op.hpp](include/holoscan/radar/detection/multi_source_expansion_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

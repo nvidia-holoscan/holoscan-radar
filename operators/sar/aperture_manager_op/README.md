@@ -13,7 +13,7 @@ Manage pulse membership, retention, emit cadence and collection-boundary flush.
 
 Use between range compression and backprojection when apertures span ticks or need a typed boundary flush. Retained video frames use signed weights for evictions; independent images reset on each collection. It owns pulse history and emits control, not an image.
 
-Declarations and parameter defaults: [aperture_manager_op.hpp](aperture_manager_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [aperture_manager_op.hpp](include/holoscan/radar/sar/aperture_manager_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

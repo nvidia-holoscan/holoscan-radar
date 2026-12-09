@@ -5,6 +5,7 @@ add_library(backprojection_op backprojection_op.cu)
 add_library(holoscan::backprojection_op ALIAS backprojection_op)
 
 target_include_directories(backprojection_op PUBLIC
+    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/operators>
     $<INSTALL_INTERFACE:include>)
 
@@ -31,6 +32,7 @@ install(TARGETS backprojection_op
 )
 
 include(GNUInstallDirs)
-install(FILES backprojection_op.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/holoscan/radar/sar
+# The include/ tree mirrors the installed header layout.
+install(DIRECTORY include/
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )

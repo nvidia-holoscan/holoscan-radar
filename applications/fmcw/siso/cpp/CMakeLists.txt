@@ -4,7 +4,6 @@
 find_package(holoscan REQUIRED COMPONENTS core params_io)
 
 add_executable(siso siso.cpp)
-target_include_directories(siso PRIVATE ${PROJECT_SOURCE_DIR}/operators)
 target_link_libraries(siso PRIVATE
     holoscan::fmcw_range_processor_op
     holoscan::clutter_filter_op

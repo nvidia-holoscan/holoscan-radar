@@ -42,9 +42,9 @@
 #include <holoscan/testing/compile_options.hpp>
 #include <holoscan/time/realtime_clock.hpp>
 
-#include "angle_estimation/rank_one_residual_screen_op/rank_one_residual_screen_op.hpp"
-#include "detection/feature_assembly_op/feature_assembly_op.hpp"
-#include "detection/multi_source_expansion_op/multi_source_expansion_op.hpp"
+#include <holoscan/radar/angle_estimation/rank_one_residual_screen_op.hpp>
+#include <holoscan/radar/detection/feature_assembly_op.hpp>
+#include <holoscan/radar/detection/multi_source_expansion_op.hpp>
 #include "radar_common/descriptors/array_geometry.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"
 #include "radar_common/sdk/tensor_io.hpp"

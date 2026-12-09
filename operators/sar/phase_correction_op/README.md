@@ -13,7 +13,7 @@ Apply a per-pulse phase correction to every range bin of that pulse.
 
 Use when a phase estimator supplies a pulse-aligned correction before image formation. The sense parameter must explicitly choose add or subtract so the sign is visible at the graph boundary. Input and output names differ because HSDK 5 requires unique port names.
 
-Declarations and parameter defaults: [phase_correction_op.hpp](phase_correction_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [phase_correction_op.hpp](include/holoscan/radar/sar/phase_correction_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

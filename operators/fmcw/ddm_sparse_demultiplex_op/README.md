@@ -18,7 +18,7 @@ Use after `DDMPowerFoldOp` and CFAR when only detected DDM cells need TX separat
 rd_maps + folded detections [+ fold_idx] -> DDMSparseDemultiplexOp -> snapshot + geometry
 ```
 
-Declarations and parameter defaults: [ddm_sparse_demultiplex_op.hpp](ddm_sparse_demultiplex_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [ddm_sparse_demultiplex_op.hpp](include/holoscan/radar/fmcw/ddm_sparse_demultiplex_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

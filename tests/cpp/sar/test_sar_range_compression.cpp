@@ -14,7 +14,7 @@
 #include "utils/fixture_completion.hpp"
 #include "radar_common/sim/sar_phase_history_sim.hpp"
 #include "radar_common/tensor/tensor_utils.hpp"
-#include "sar/sar_range_compression_op/sar_range_compression_op.hpp"
+#include <holoscan/radar/sar/sar_range_compression_op.hpp>
 #include "utils/tensor_fixtures.hpp"
 
 namespace {

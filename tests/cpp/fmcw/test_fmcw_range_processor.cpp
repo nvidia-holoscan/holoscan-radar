@@ -41,7 +41,7 @@
 #include <holoscan/testing/operator_test_harness.hpp>
 
 #include "utils/fixture_completion.hpp"
-#include "fmcw/fmcw_range_processor_op/fmcw_range_processor_op.hpp"
+#include <holoscan/radar/fmcw/fmcw_range_processor_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/fmcw_waveform_descriptor.hpp"
 #include "radar_common/descriptors/max_tensor_extents.hpp"

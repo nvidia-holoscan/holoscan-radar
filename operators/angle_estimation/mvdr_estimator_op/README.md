@@ -19,7 +19,7 @@ Use after `SnapshotGatherOp` when adaptive null placement and interference rejec
   → SnapshotGatherOp → snapshot → MVDREstimatorOp → aoa_estimates
 ```
 
-Declarations and parameter defaults: [mvdr_estimator_op.hpp](mvdr_estimator_op.hpp). Behavioral requirements are documented below.
+Declarations and parameter defaults: [mvdr_estimator_op.hpp](include/holoscan/radar/angle_estimation/mvdr_estimator_op.hpp). Behavioral requirements are documented below.
 
 ## Ports
 

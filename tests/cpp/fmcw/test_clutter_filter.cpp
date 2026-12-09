@@ -27,7 +27,7 @@
 
 #include <holoscan/testing/operator_test_harness.hpp>
 
-#include "fmcw/clutter_filter_op/clutter_filter_op.hpp"
+#include <holoscan/radar/fmcw/clutter_filter_op.hpp>
 #include "radar_common/descriptors/enums.hpp"
 #include "radar_common/descriptors/window_spec.hpp"
 #include "radar_common/math/constants.hpp"
