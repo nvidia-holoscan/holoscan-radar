@@ -27,6 +27,11 @@ They have a 30-second observation deadline and a 60-second CTest timeout. The
 existing SDK/CUDA/Vulkan and X11 dependencies remain required; there are no
 GPU-optional or renderer-failure skips.
 
+Configure with `-DHOLOSCAN_RADAR_TEST_NATIVE_DESKTOP=ON` to run the native cases
+on the inherited `DISPLAY` instead, for example on a workstation or for release
+QA. Disable any outer Xvfb wrapper (`--no-xvfb`). A display that cannot be opened
+is a failure, not a skip.
+
 Run the window tests inside the project container after building the applications
 and Python provider:
 

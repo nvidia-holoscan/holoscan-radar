@@ -402,6 +402,11 @@ needs a working Vulkan/display stack. The ordinary FMCW smoke presets keep
 visualization disabled; the separate visualization-enabled SISO check has
 completed under Xvfb in the pinned environment.
 
+To run native GUI cases on the invoking desktop instead of private Xvfb servers,
+run from an authorized desktop session with
+`./holoscan-radar test --no-xvfb --cmake-options=-DHOLOSCAN_RADAR_TEST_NATIVE_DESKTOP=ON`.
+Those cases fail if the display cannot be opened. See [GUI checks](tests/gui/README.md).
+
 ---
 
 ## From the host: formatting and lint
