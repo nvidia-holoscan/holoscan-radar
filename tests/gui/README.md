@@ -18,10 +18,13 @@ Other X11 cases perform shorter pixel/close checks. GUI probes explicitly enable
 visualization and select the backend in a temporary YAML, use a private preference
 cache, and disconnect terminal input. A saved developer preference cannot change
 the backend or cause CI to wait for input. The log must confirm the selected
-backend. Window lookup takes an atomic X11 tree/name snapshot to avoid racing
-short-lived native renderer discovery windows.
+backend. Native probes match the app's unique window title and subprocess PID
+on the mapped X11 client. On managed desktops they use the window manager's
+client list and tolerate stale entries from short-lived renderer discovery
+windows. Native FMCW probes start at 720×480 so desktop decorations can fit
+without the window manager constraining the client at startup.
 
-Each GUI case starts its own Xvfb server. Window tests share the `fmcw_gui` CTest
+By default each GUI case starts its own Xvfb server. Window tests share the `fmcw_gui` CTest
 resource lock, so parallel CTest runs do not overlap these GPU window checks.
 They have a 30-second observation deadline and a 60-second CTest timeout. The
 existing SDK/CUDA/Vulkan and X11 dependencies remain required; there are no
@@ -29,7 +32,8 @@ GPU-optional or renderer-failure skips.
 
 Configure with `-DHOLOSCAN_RADAR_TEST_NATIVE_DESKTOP=ON` to run the native cases
 on the inherited `DISPLAY` instead, for example on a workstation or for release
-QA. Disable any outer Xvfb wrapper (`--no-xvfb`). A display that cannot be opened
+QA. Use an unlocked session with room for the probe window and its decorations.
+Disable any outer Xvfb wrapper (`--no-xvfb`). A display that cannot be opened
 is a failure, not a skip.
 
 Run the window tests inside the project container after building the applications

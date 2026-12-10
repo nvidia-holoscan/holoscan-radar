@@ -366,6 +366,11 @@ if(HOLOSCAN_RADAR_HAS_HSDK5_HOLOVIZ)
     find_program(RADAR_TEST_PYTHON python3 REQUIRED)
     if(HOLOSCAN_RADAR_HAS_X11)
         find_program(RADAR_XVFB_RUN xvfb-run REQUIRED)
+        add_test(NAME NativeWindowIdentity
+            COMMAND ${RADAR_XVFB_RUN} -a ${RADAR_TEST_PYTHON}
+                ${CMAKE_CURRENT_SOURCE_DIR}/check_native_window_identity.py)
+        set_tests_properties(NativeWindowIdentity PROPERTIES
+            LABELS "integration;visualization" RESOURCE_LOCK fmcw_gui TIMEOUT 20)
         set(RADAR_NATIVE_GUI_LAUNCHER ${RADAR_XVFB_RUN} -a)
         if(HOLOSCAN_RADAR_TEST_NATIVE_DESKTOP)
             set(RADAR_NATIVE_GUI_LAUNCHER ${RADAR_TEST_PYTHON}
