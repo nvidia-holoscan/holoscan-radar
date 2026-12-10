@@ -12,6 +12,7 @@
 #include <array>
 #include <cstdint>
 #include <memory>
+#include <string>
 #include <tuple>
 #include <vector>
 
@@ -91,8 +92,21 @@ TEST_F(WindowPropertyTest, RejectsMissingWrongTypeAndMalformedProperties) {
   const std::array<Window, 1> clients{live_};
   set_property(root_, "_NET_CLIENT_LIST", XA_CARDINAL, 32, clients);
   expect_no_clients();
+}
+
+TEST_F(WindowPropertyTest, RejectsWorkAreaBeyondInt32) {
+  set_property(root_, "_NET_WORKAREA", XA_CARDINAL, 32,
+               std::array<Window, 4>{0, 0, 0x80000000UL, 480});
+  expect_screen_area();
+  set_property(root_, "_NET_WORKAREA", XA_CARDINAL, 32,
+               std::array<Window, 4>{0x80000000UL, 0, 600, 480});
+  expect_screen_area();
+}
+
+TEST_F(WindowPropertyTest, ScansReturnedPrefixOfLongClientList) {
   set_property(root_, "_NET_CLIENT_LIST", XA_WINDOW, 32, std::vector<Window>(1025, live_));
-  expect_no_clients();
+  ASSERT_TRUE(placement_.place(kTitle, xp::WindowCorner::kTopLeft));
+  EXPECT_EQ(position(), std::make_tuple(0, 0));
 }
 
 TEST_F(WindowPropertyTest, UsesFirstWorkAreaAndValidFrameExtents) {
@@ -122,5 +136,20 @@ TEST_F(WindowPropertyTest, SkipsDestroyedClientAndMovesLiveMatch) {
 
   ASSERT_TRUE(placement_.place(kTitle, xp::WindowCorner::kTopLeft));
   EXPECT_EQ(position(), std::make_tuple(0, 0));
+}
+
+TEST_F(WindowPropertyTest, IgnoresLegacyTitleWhenModernTitleDiffers) {
+  const auto decoy = XCreateSimpleWindow(display_.get(), root_, 300, 300, 32, 32, 0, 0, 0);
+  XStoreName(display_.get(), decoy, kTitle);
+  set_property(decoy, "_NET_WM_NAME", XInternAtom(display_.get(), "UTF8_STRING", False), 8,
+               std::string("Other"));
+  XMapWindow(display_.get(), decoy);
+  set_property(root_, "_NET_CLIENT_LIST", XA_WINDOW, 32, std::array<Window, 2>{decoy, live_});
+
+  ASSERT_TRUE(placement_.place(kTitle, xp::WindowCorner::kTopLeft));
+  EXPECT_EQ(position(), std::make_tuple(0, 0));
+  XWindowAttributes attributes{};
+  ASSERT_TRUE(XGetWindowAttributes(display_.get(), decoy, &attributes));
+  EXPECT_EQ(std::make_tuple(attributes.x, attributes.y), std::make_tuple(300, 300));
 }
 }  // namespace

@@ -10,6 +10,7 @@
 #include <chrono>
 #include <cstdint>
 #include <cstdlib>
+#include <limits>
 #include <memory>
 #include <mutex>
 #include <string>
@@ -98,11 +99,18 @@ class PlacementConnection {
 
   bool ready() const { return screen_ != nullptr; }
 
+  bool failed() const { return api_.connection_has_error(connection_.get()) != 0; }
+
   WorkArea work_area() {
     WorkArea area{0, 0, screen_->width_in_pixels, screen_->height_in_pixels};
     const auto reply = property(screen_->root, atom("_NET_WORKAREA"), XCB_ATOM_CARDINAL, 4);
     const auto* values = window_words(reply.get(), 4);
-    if (values && values[2] > 0 && values[3] > 0) {
+    const auto fits = [values] {
+      return std::all_of(values, values + 4, [](uint32_t value) {
+        return value <= static_cast<uint32_t>(std::numeric_limits<int32_t>::max());
+      });
+    };
+    if (values && values[2] > 0 && values[3] > 0 && fits()) {
       area = {static_cast<int32_t>(values[0]), static_cast<int32_t>(values[1]),
               static_cast<int32_t>(values[2]), static_cast<int32_t>(values[3])};
     }
@@ -111,7 +119,7 @@ class PlacementConnection {
 
   bool place(const std::string& title, WindowCorner corner) {
     const auto clients = property(screen_->root, atom("_NET_CLIENT_LIST"), XCB_ATOM_WINDOW, 1024);
-    if (!clients || clients->format != 32 || clients->bytes_after != 0) {
+    if (!clients || clients->type != XCB_ATOM_WINDOW || clients->format != 32) {
       return false;
     }
     const auto* windows = static_cast<const uint32_t*>(api_.get_property_value(clients.get()));
@@ -155,14 +163,18 @@ class PlacementConnection {
                : nullptr;
   }
 
+  // Fall back to WM_NAME only when the client has no readable _NET_WM_NAME.
   bool has_title(xcb_window_t window, xcb_atom_t title_atom, const std::string& title) {
-    const auto matches = [&](xcb_atom_t name) {
+    for (const auto name : {title_atom, static_cast<xcb_atom_t>(XCB_ATOM_WM_NAME)}) {
       const auto reply = property(window, name, XCB_GET_PROPERTY_TYPE_ANY, 256);
-      return reply && reply->format == 8 && reply->bytes_after == 0 &&
-             std::string_view(static_cast<const char*>(api_.get_property_value(reply.get())),
-                              api_.get_property_value_length(reply.get())) == title;
-    };
-    return matches(title_atom) || matches(XCB_ATOM_WM_NAME);
+      const auto length = reply ? api_.get_property_value_length(reply.get()) : 0;
+      if (reply && reply->format == 8 && length > 0) {
+        return reply->bytes_after == 0 &&
+               std::string_view(static_cast<const char*>(api_.get_property_value(reply.get())),
+                                length) == title;
+      }
+    }
+    return false;
   }
 
   bool move_to_corner(xcb_window_t window, WindowCorner corner) {
@@ -185,7 +197,7 @@ class PlacementConnection {
                                               static_cast<uint32_t>(y)};
     const auto configure = api_.configure_window_checked(
         connection_.get(), window, XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_Y, coordinates.data());
-    return report_error(api_.request_check(connection_.get(), configure));
+    return report_error(api_.request_check(connection_.get(), configure)) && !failed();
   }
 
   bool report_error(xcb_generic_error_t* error) {
@@ -231,6 +243,10 @@ inline void place_window(const std::string& title, WindowCorner corner) {
   const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
   do {
     if (connection.place(title, corner)) {
+      return;
+    }
+    if (connection.failed()) {
+      HOLOSCAN_LOG_WARN("window_place: cannot move '{}': X11 connection failed", title);
       return;
     }
     std::this_thread::sleep_for(std::chrono::milliseconds(20));
