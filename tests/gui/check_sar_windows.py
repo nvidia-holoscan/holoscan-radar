@@ -16,6 +16,7 @@ import tempfile
 import time
 from contextlib import nullcontext
 from pathlib import Path
+from uuid import uuid4
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "cpp"))
 from check_fmcw_x11 import Event, colors, find_window, geometry, xlib  # noqa: E402
@@ -30,12 +31,14 @@ def check(args):
     root = lib.XDefaultRootWindow(display)
     with tempfile.TemporaryDirectory(prefix="sar-gui-") as directory:
         preset = Path(directory) / "gui.yaml"
+        native = args.presenter == "native"
+        title = f"Radar CI SAR formation {uuid4().hex}" if native else "Radar CI SAR formation"
         preset.write_text(
             f"extends: {json.dumps(str(Path(args.config).resolve()))}\n"
             "app:\n  visualization:\n    enabled: true\n    headless: false\n"
             "    final_image_hold_s: -1\n    max_side: 256\n"
             f"    window_width: {args.canvas_width}\n    window_height: {args.canvas_height}\n"
-            "    window_title: Radar CI SAR formation\n"
+            f"    window_title: {title}\n"
             f"    resize_mode: {args.resize_mode}\n"
             f"    timeline: {{placement: {args.timeline_placement}}}\n"
         )
@@ -94,7 +97,8 @@ def check(args):
                                 artifact_dir / f"{args.application}_{name}_{args.presenter}.png"
                             )
 
-                formation = wait(lambda: find_window(lib, display, root, b"Radar CI SAR formation"))
+                pid = process.pid if native else None
+                formation = wait(lambda: find_window(lib, display, root, title.encode(), pid=pid))
                 docked = args.timeline_placement == "bottom"
                 x11_dock = docked and args.presenter == "x11"
                 timeline = (
@@ -102,7 +106,7 @@ def check(args):
                     if docked and not x11_dock
                     else wait(
                         lambda: find_window(
-                            lib, display, formation if x11_dock else root, b"SAR timeline"
+                            lib, display, formation if x11_dock else root, b"SAR timeline", pid=pid
                         )
                     )
                 )

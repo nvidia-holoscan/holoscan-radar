@@ -15,6 +15,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+from uuid import uuid4
 
 
 class ClientData(c.Union):
@@ -56,6 +57,25 @@ class KeyEvent(c.Structure):
 
 class Event(c.Union):
     _fields_ = [("client", ClientMessage), ("key", KeyEvent), ("padding", c.c_long * 24)]
+
+
+class XErrorEvent(c.Structure):
+    _fields_ = [
+        ("type", c.c_int),
+        ("display", c.c_void_p),
+        ("resourceid", c.c_ulong),
+        ("serial", c.c_ulong),
+        ("error_code", c.c_ubyte),
+        ("request_code", c.c_ubyte),
+        ("minor_code", c.c_ubyte),
+    ]
+
+
+XA_CARDINAL = 6
+XA_WINDOW = 33
+
+
+XErrorHandler = c.CFUNCTYPE(c.c_int, c.c_void_p, c.POINTER(XErrorEvent))
 
 
 class WindowAttributes(c.Structure):
@@ -105,6 +125,25 @@ def xlib():
                 c.POINTER(c.c_uint),
             ],
         ),
+        "XGetWindowProperty": (
+            c.c_int,
+            [
+                c.c_void_p,
+                c.c_ulong,
+                c.c_ulong,
+                c.c_long,
+                c.c_long,
+                c.c_int,
+                c.c_ulong,
+                c.POINTER(c.c_ulong),
+                c.POINTER(c.c_int),
+                c.POINTER(c.c_ulong),
+                c.POINTER(c.c_ulong),
+                c.POINTER(c.c_void_p),
+            ],
+        ),
+        "XSetErrorHandler": (XErrorHandler, [XErrorHandler]),
+        "XSync": (c.c_int, [c.c_void_p, c.c_int]),
         "XFetchName": (c.c_int, [c.c_void_p, c.c_ulong, c.POINTER(c.c_void_p)]),
         "XGetGeometry": (
             c.c_int,
@@ -142,16 +181,89 @@ def xlib():
     return lib
 
 
-def find_window(lib, display, root, prefix=b"Radar CI dashboard"):
-    # Native renderer discovery creates a short-lived probe window. Keep the
-    # tree/name snapshot atomic so it cannot disappear during XFetchName.
+def window_property(lib, display, window, name, property_type, limit):
+    atom = lib.XInternAtom(display, name, 1)
+    if not atom:
+        return None
+    actual, fmt, count, after = c.c_ulong(), c.c_int(), c.c_ulong(), c.c_ulong()
+    value = c.c_void_p()
+    try:
+        result = lib.XGetWindowProperty(
+            display,
+            window,
+            atom,
+            0,
+            limit,
+            0,
+            property_type,
+            c.byref(actual),
+            c.byref(fmt),
+            c.byref(count),
+            c.byref(after),
+            c.byref(value),
+        )
+        if result == 0 and actual.value == property_type and fmt.value == 32:
+            return c.cast(value, c.POINTER(c.c_ulong))[: count.value]
+        return None
+    finally:
+        if value:
+            lib.XFree(value)
+
+
+def window_name(lib, display, window):
+    name = c.c_void_p()
+    lib.XFetchName(display, window, c.byref(name))
+    if not name.value:
+        return b""
+    try:
+        return c.string_at(name)
+    finally:
+        lib.XFree(name)
+
+
+def find_window(lib, display, root, prefix=b"Radar CI dashboard", *, pid=None):
+    def matches(window):
+        if pid is None:
+            return window_name(lib, display, window).startswith(prefix)
+        if window_property(lib, display, window, b"_NET_WM_PID", XA_CARDINAL, 1) != [pid]:
+            return False
+        attributes = WindowAttributes()
+        if not lib.XGetWindowAttributes(display, window, c.byref(attributes)):
+            return False
+        if attributes.map_state != 2:  # IsViewable
+            return False
+        title = window_name(lib, display, window)
+        # The FMCW graph appends the workflow name to the configured title.
+        return title == prefix or title.startswith(prefix + b" - ")
+
+    @XErrorHandler
+    def ignore_vanished_client(connection, event):
+        if connection == display and event.contents.error_code == 3:  # BadWindow
+            return 0
+        return previous(connection, event)
+
+    # A managed client list can still contain an already-destroyed window
+    # when the server is grabbed. Trap only BadWindow in this probe process.
+    previous = None
+    if pid is not None:
+        lib.XSync(display, 0)
+        previous = lib.XSetErrorHandler(ignore_vanished_client)
     lib.XGrabServer(display)
     try:
+        deadline = time.monotonic() + 0.5
+        if pid is not None:
+            clients = window_property(lib, display, root, b"_NET_CLIENT_LIST", XA_WINDOW, 512)
+            if clients is not None:
+                for window in clients:
+                    if time.monotonic() >= deadline:
+                        break
+                    if matches(window):
+                        return window
+                return None
         # A real window manager can reparent clients below decoration windows.
         # Bound both the traversal and the server-lock interval on forwarded X11.
         pending = [(root, 0)]
         budget = 512
-        deadline = time.monotonic() + 0.5
         while pending and budget and time.monotonic() < deadline:
             node, depth = pending.pop()
             parent, returned_root, count = c.c_ulong(), c.c_ulong(), c.c_uint()
@@ -170,14 +282,8 @@ def find_window(lib, display, root, prefix=b"Radar CI dashboard"):
                         break
                     budget -= 1
                     child = children[index]
-                    name = c.c_void_p()
-                    lib.XFetchName(display, child, c.byref(name))
-                    if name.value:
-                        try:
-                            if c.string_at(name).startswith(prefix):
-                                return child
-                        finally:
-                            lib.XFree(name)
+                    if matches(child):
+                        return child
                     if depth < 4:
                         pending.append((child, depth + 1))
             finally:
@@ -186,7 +292,11 @@ def find_window(lib, display, root, prefix=b"Radar CI dashboard"):
         return None
     finally:
         lib.XUngrabServer(display)
-        lib.XFlush(display)
+        if previous is not None:
+            lib.XSync(display, 0)
+            lib.XSetErrorHandler(previous)
+        else:
+            lib.XFlush(display)
 
 
 def geometry(lib, display, window):
@@ -251,6 +361,9 @@ def check(
     deadline = time.monotonic() + int(os.environ.get("HOLOSCAN_RADAR_TEST_TIMEOUT_SECONDS", "30"))
     with tempfile.TemporaryDirectory(prefix="radar-x11-test-") as directory:
         preset = Path(directory) / "window.yaml"
+        native = presenter == "native"
+        title = f"Radar CI dashboard {uuid4().hex}" if native else "Radar CI dashboard"
+        window_size = "    window_width: 720\n    window_height: 480\n" if native else ""
         # The bounded multi-profile simulated link is deliberately fail-stop
         # under overload. Give this window test cold-start margin while other
         # GPU unit tests run; numerical smoke presets keep their normal cadence.
@@ -259,7 +372,7 @@ def check(
             f"extends: {json.dumps(config)}\napp:\n  run:\n    num_frames: 1000\n"
             f"{cadence}  visualization:\n    enabled: true\n"
             f"    x11_presentation: {str(presenter == 'x11').lower()}\n"
-            "    window_title: Radar CI dashboard\n"
+            f"    window_title: {title}\n{window_size}"
         )
         environment = dict(os.environ, XDG_CACHE_HOME=str(Path(directory) / "cache"))
         command = (
@@ -283,7 +396,11 @@ def check(
                         time.sleep(0.01)
                     raise TimeoutError("window observation deadline expired")
 
-                window = wait(lambda: find_window(lib, display, root))
+                window = wait(
+                    lambda: find_window(
+                        lib, display, root, title.encode(), pid=process.pid if native else None
+                    )
+                )
                 size = geometry(lib, display, window)
                 root_size = geometry(lib, display, root)
                 size = tuple(min(a, b) for a, b in zip(size, root_size, strict=True))
