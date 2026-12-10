@@ -598,7 +598,7 @@ struct SarGraphRuntime {
       if (has_visualization && !cfg.headless &&
           !cfg.visualization.x11_presentation.value_or(true)) {
         if (cfg.scroll || !cfg.tile_geometries.empty())
-          spawn_place_window_top_left("SAR formation");
+          spawn_place_window_top_left(cfg.visualization.window_title);
         if (has_timeline && cfg.visualization.timeline.placement == "window")
           spawn_place_window_bottom_left("SAR timeline");
       }

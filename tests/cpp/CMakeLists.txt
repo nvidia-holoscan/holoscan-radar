@@ -61,8 +61,6 @@ radar_add_test(common/test_emit_required)
 radar_add_test(common/test_max_tensor_extents holoscan::config_io)
 radar_add_test(common/test_sim)
 radar_add_test(common/test_sar_progress)
-radar_add_test(common/test_window_place ${CMAKE_DL_LIBS})
-target_include_directories(test_window_place PRIVATE ${PROJECT_SOURCE_DIR})
 radar_add_test(sar/test_phase_correction holoscan::phase_correction_op)
 radar_add_test(sar/test_aperture_manager holoscan::aperture_manager_op)
 radar_add_test(sar/test_backprojection holoscan::backprojection_op)
@@ -370,6 +368,19 @@ if(HOLOSCAN_RADAR_HAS_HSDK5_HOLOVIZ)
         if(HOLOSCAN_RADAR_TEST_NATIVE_DESKTOP)
             set(RADAR_NATIVE_GUI_LAUNCHER ${RADAR_TEST_PYTHON}
                 ${PROJECT_SOURCE_DIR}/tests/gui/run_native_display.py)
+        endif()
+        include(CheckIncludeFileCXX)
+        check_include_file_cxx(xcb/xcb.h HOLOSCAN_RADAR_HAS_XCB_HEADERS)
+        if(HOLOSCAN_RADAR_HAS_XCB_HEADERS)
+            add_executable(test_window_place common/test_window_place.cpp)
+            target_link_libraries(test_window_place PRIVATE
+                GTest::gtest_main holoscan::core X11 ${CMAKE_DL_LIBS})
+            target_include_directories(test_window_place PRIVATE
+                ${PROJECT_SOURCE_DIR}/applications/common)
+            add_test(NAME SarWindowPlacement
+                COMMAND ${RADAR_XVFB_RUN} -a $<TARGET_FILE:test_window_place>)
+            set_tests_properties(SarWindowPlacement PROPERTIES
+                LABELS "integration;visualization" RESOURCE_LOCK fmcw_gui TIMEOUT 20)
         endif()
     endif()
 endif()

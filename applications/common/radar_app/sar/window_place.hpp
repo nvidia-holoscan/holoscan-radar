@@ -1,298 +1,251 @@
 // SPDX-FileCopyrightText: Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
 // SPDX-License-Identifier: Apache-2.0
 
-// Move a mapped top-level window to a work-area corner, or query
-// the work-area size for GLFW client sizing. HolovizOp has no
-// window-position parameter; GLFW is inside Holoviz, so this
-// finds the window by title after it appears. X11 is loaded at
-// runtime (libX11.so.6) so the app does not need libx11-dev.
-// Include from one TU. Warns once if DISPLAY / libX11 / the title
-// is missing (native Wayland without XWayland is a no-op).
-
 #pragma once
 
 #include <dlfcn.h>
 
+#include <algorithm>
+#include <array>
 #include <chrono>
+#include <cstdint>
 #include <cstdlib>
+#include <memory>
 #include <mutex>
 #include <string>
+#include <string_view>
 #include <thread>
-#include <type_traits>
 
 #include <holoscan/logger/logger.hpp>
 
+#if __has_include(<xcb/xcb.h>)
+#include <xcb/xcb.h>
+#endif
+
 namespace x11_place_detail {
-
-// Xlib ABI. Keep in lockstep with X.h / Xlib.h / Xatom.h.
-using X11Long = long;            // NOLINT(runtime/int)
-using X11ULong = unsigned long;  // NOLINT(runtime/int)
-using XDisplay = struct _XDisplay;
-using XWindow = X11ULong;
-using XAtom = X11ULong;
-
-struct XTextProperty {
-  unsigned char* value;
-  XAtom encoding;
-  int format;
-  X11ULong nitems;
-};
-
-constexpr int kXSuccess = 0;  // X.h Success — not POSIX
-constexpr XAtom kXaCardinal = 6;
-constexpr XAtom kXaWindow = 33;
-
-struct X11Api {
-  void* lib = nullptr;
-  XDisplay* (*XOpenDisplay)(const char*) = nullptr;
-  int (*XCloseDisplay)(XDisplay*) = nullptr;
-  int (*XDefaultScreen)(XDisplay*) = nullptr;
-  XWindow (*XDefaultRootWindow)(XDisplay*) = nullptr;
-  int (*XDisplayWidth)(XDisplay*, int) = nullptr;
-  int (*XDisplayHeight)(XDisplay*, int) = nullptr;
-  XAtom (*XInternAtom)(XDisplay*, const char*, int) = nullptr;
-  int (*XGetWindowProperty)(XDisplay*, XWindow, XAtom, X11Long, X11Long, int, XAtom, XAtom*, int*,
-                            X11ULong*, X11ULong*, unsigned char**) = nullptr;
-  int (*XFree)(void*) = nullptr;
-  int (*XGetWMName)(XDisplay*, XWindow, XTextProperty*) = nullptr;
-  int (*XGetGeometry)(XDisplay*, XWindow, XWindow*, int*, int*, unsigned int*, unsigned int*,
-                      unsigned int*, unsigned int*) = nullptr;
-  int (*XMoveWindow)(XDisplay*, XWindow, int, int) = nullptr;
-  int (*XFlush)(XDisplay*) = nullptr;
-};
-
-inline bool load_sym(void* lib, const char* name, void** out) {
-  dlerror();
-  *out = dlsym(lib, name);
-  return *out != nullptr;
-}
-
-inline const X11Api* x11() {
-  static const X11Api api = [] {
-    X11Api loaded;
-    loaded.lib = dlopen("libX11.so.6", RTLD_NOW | RTLD_LOCAL);
-    if (loaded.lib == nullptr) {
-      return loaded;
-    }
-    const auto sym = [&](const char* name, auto* fn) {
-      void* p = nullptr;
-      if (!load_sym(loaded.lib, name, &p)) {
-        return false;
-      }
-      *fn = reinterpret_cast<std::remove_reference_t<decltype(*fn)>>(p);
-      return true;
-    };
-    const bool ok =
-        sym("XOpenDisplay", &loaded.XOpenDisplay) && sym("XCloseDisplay", &loaded.XCloseDisplay) &&
-        sym("XDefaultScreen", &loaded.XDefaultScreen) &&
-        sym("XDefaultRootWindow", &loaded.XDefaultRootWindow) &&
-        sym("XDisplayWidth", &loaded.XDisplayWidth) &&
-        sym("XDisplayHeight", &loaded.XDisplayHeight) && sym("XInternAtom", &loaded.XInternAtom) &&
-        sym("XGetWindowProperty", &loaded.XGetWindowProperty) && sym("XFree", &loaded.XFree) &&
-        sym("XGetWMName", &loaded.XGetWMName) && sym("XGetGeometry", &loaded.XGetGeometry) &&
-        sym("XMoveWindow", &loaded.XMoveWindow) && sym("XFlush", &loaded.XFlush);
-    if (!ok) {
-      dlclose(loaded.lib);
-      loaded.lib = nullptr;
-    }
-    return loaded;
-  }();
-  return api.lib != nullptr ? &api : nullptr;
-}
-
-inline std::string x11_window_title(const X11Api& x, XDisplay* dpy, XWindow win) {
-  const XAtom net_wm_name = x.XInternAtom(dpy, "_NET_WM_NAME", 0);
-  const XAtom utf8 = x.XInternAtom(dpy, "UTF8_STRING", 0);
-  XAtom actual = 0;
-  int fmt = 0;
-  X11ULong nitems = 0;
-  X11ULong after = 0;
-  unsigned char* data = nullptr;
-  if (x.XGetWindowProperty(dpy, win, net_wm_name, 0, 256, 0, utf8, &actual, &fmt, &nitems, &after,
-                           &data) == kXSuccess &&
-      data != nullptr && nitems > 0) {
-    std::string title(reinterpret_cast<char*>(data), nitems);
-    x.XFree(data);
-    return title;
-  }
-  if (data != nullptr) {
-    x.XFree(data);
-  }
-  XTextProperty prop{};
-  if (x.XGetWMName(dpy, win, &prop) != 0 && prop.value != nullptr) {
-    std::string title(reinterpret_cast<char*>(prop.value));
-    x.XFree(prop.value);
-    return title;
-  }
-  return {};
-}
-
-inline bool x11_work_area(const X11Api& x, XDisplay* dpy, XWindow root, int* ox, int* oy, int* ow,
-                          int* oh) {
-  const XAtom work = x.XInternAtom(dpy, "_NET_WORKAREA", 1);
-  if (work == 0) {
-    return false;
-  }
-  XAtom actual = 0;
-  int fmt = 0;
-  X11ULong nitems = 0;
-  X11ULong after = 0;
-  unsigned char* data = nullptr;
-  if (x.XGetWindowProperty(dpy, root, work, 0, 4, 0, kXaCardinal, &actual, &fmt, &nitems, &after,
-                           &data) != kXSuccess ||
-      data == nullptr || actual != kXaCardinal || fmt != 32 || nitems != 4) {
-    if (data != nullptr) {
-      x.XFree(data);
-    }
-    return false;
-  }
-  const auto* vals = reinterpret_cast<const X11Long*>(data);
-  *ox = static_cast<int>(vals[0]);
-  *oy = static_cast<int>(vals[1]);
-  *ow = static_cast<int>(vals[2]);
-  *oh = static_cast<int>(vals[3]);
-  x.XFree(data);
-  return *ow > 0 && *oh > 0;
-}
-
-inline void x11_frame_top_bottom(const X11Api& x, XDisplay* dpy, XWindow win, int* top,
-                                 int* bottom) {
-  *top = 0;
-  *bottom = 0;
-  const XAtom ext = x.XInternAtom(dpy, "_NET_FRAME_EXTENTS", 1);
-  if (ext == 0) {
-    return;
-  }
-  XAtom actual = 0;
-  int fmt = 0;
-  X11ULong nitems = 0;
-  X11ULong after = 0;
-  unsigned char* data = nullptr;
-  if (x.XGetWindowProperty(dpy, win, ext, 0, 4, 0, kXaCardinal, &actual, &fmt, &nitems, &after,
-                           &data) != kXSuccess ||
-      data == nullptr || actual != kXaCardinal || fmt != 32 || nitems != 4) {
-    if (data != nullptr) {
-      x.XFree(data);
-    }
-    return;
-  }
-  const auto* vals = reinterpret_cast<const X11Long*>(data);
-  *top = static_cast<int>(vals[2]);
-  *bottom = static_cast<int>(vals[3]);
-  x.XFree(data);
-}
 
 enum class WindowCorner { kBottomLeft, kTopLeft };
 
-inline XWindow x11_find_window(const X11Api& x, XDisplay* dpy, XWindow root,
-                               const std::string& title) {
-  XWindow found = 0;
-  const XAtom list = x.XInternAtom(dpy, "_NET_CLIENT_LIST", 1);
-  XAtom actual = 0;
-  int fmt = 0;
-  X11ULong nitems = 0;
-  X11ULong after = 0;
-  unsigned char* data = nullptr;
-  if (list != 0 &&
-      x.XGetWindowProperty(dpy, root, list, 0, 1024, 0, kXaWindow, &actual, &fmt, &nitems, &after,
-                           &data) == kXSuccess &&
-      data != nullptr && actual == kXaWindow && fmt == 32 && nitems <= 1024) {
-    const auto* wins = reinterpret_cast<const XWindow*>(data);
-    for (X11ULong i = 0; i < nitems; ++i) {
-      if (x11_window_title(x, dpy, wins[i]) == title) {
-        found = wins[i];
-        break;
+#if __has_include(<xcb/xcb.h>)
+// Keep X11 optional at runtime. Checked XCB requests on a separate connection
+// let a vanished window fail placement without changing GLFW's Xlib handler.
+struct XcbApi {
+  void* lib = dlopen("libxcb.so.1", RTLD_NOW | RTLD_LOCAL);
+
+#define RADAR_XCB_SYMBOL(name)   \
+  decltype(&::xcb_##name) name = \
+      lib ? reinterpret_cast<decltype(&::xcb_##name)>(dlsym(lib, "xcb_" #name)) : nullptr
+  RADAR_XCB_SYMBOL(connect);
+  RADAR_XCB_SYMBOL(connection_has_error);
+  RADAR_XCB_SYMBOL(disconnect);
+  RADAR_XCB_SYMBOL(get_setup);
+  RADAR_XCB_SYMBOL(setup_roots_iterator);
+  RADAR_XCB_SYMBOL(screen_next);
+  RADAR_XCB_SYMBOL(intern_atom);
+  RADAR_XCB_SYMBOL(intern_atom_reply);
+  RADAR_XCB_SYMBOL(get_property);
+  RADAR_XCB_SYMBOL(get_property_reply);
+  RADAR_XCB_SYMBOL(get_property_value);
+  RADAR_XCB_SYMBOL(get_property_value_length);
+  RADAR_XCB_SYMBOL(get_geometry);
+  RADAR_XCB_SYMBOL(get_geometry_reply);
+  RADAR_XCB_SYMBOL(configure_window_checked);
+  RADAR_XCB_SYMBOL(request_check);
+#undef RADAR_XCB_SYMBOL
+
+  bool available() const {
+    return connect && connection_has_error && disconnect && get_setup && setup_roots_iterator &&
+           screen_next && intern_atom && intern_atom_reply && get_property && get_property_reply &&
+           get_property_value && get_property_value_length && get_geometry && get_geometry_reply &&
+           configure_window_checked && request_check;
+  }
+};
+
+inline const XcbApi& xcb_api() {
+  static const XcbApi api;
+  return api;
+}
+
+template <typename T>
+using XcbReply = std::unique_ptr<T, decltype(&std::free)>;
+
+struct WorkArea {
+  int x;
+  int y;
+  int width;
+  int height;
+};
+
+class PlacementConnection {
+ public:
+  PlacementConnection() : connection_(nullptr, api_.disconnect) {
+    if (!api_.available()) {
+      return;
+    }
+    int screen_number = 0;
+    connection_.reset(api_.connect(nullptr, &screen_number));
+    if (!connection_ || api_.connection_has_error(connection_.get())) {
+      return;
+    }
+    auto screens = api_.setup_roots_iterator(api_.get_setup(connection_.get()));
+    while (screens.rem && screen_number-- > 0) {
+      api_.screen_next(&screens);
+    }
+    if (screens.rem) {
+      screen_ = screens.data;
+    }
+  }
+
+  bool ready() const { return screen_ != nullptr; }
+
+  WorkArea work_area() {
+    WorkArea area{0, 0, screen_->width_in_pixels, screen_->height_in_pixels};
+    const auto reply = property(screen_->root, atom("_NET_WORKAREA"), XCB_ATOM_CARDINAL, 4);
+    const auto* values = window_words(reply.get(), 4);
+    if (values && values[2] > 0 && values[3] > 0) {
+      area = {static_cast<int32_t>(values[0]), static_cast<int32_t>(values[1]),
+              static_cast<int32_t>(values[2]), static_cast<int32_t>(values[3])};
+    }
+    return area;
+  }
+
+  bool place(const std::string& title, WindowCorner corner) {
+    const auto clients = property(screen_->root, atom("_NET_CLIENT_LIST"), XCB_ATOM_WINDOW, 1024);
+    if (!clients || clients->format != 32 || clients->bytes_after != 0) {
+      return false;
+    }
+    const auto* windows = static_cast<const uint32_t*>(api_.get_property_value(clients.get()));
+    const auto title_atom = atom("_NET_WM_NAME");
+    for (uint32_t index = 0; index < clients->value_len; ++index) {
+      const auto window = windows[index];
+      if (has_title(window, title_atom, title) && move_to_corner(window, corner)) {
+        return true;
       }
     }
-  }
-  if (data != nullptr) {
-    x.XFree(data);
-  }
-  return found;
-}
-
-inline bool try_place_x11(const std::string& title, WindowCorner corner) {
-  const X11Api* x = x11();
-  if (x == nullptr) {
-    return false;
-  }
-  XDisplay* dpy = x->XOpenDisplay(nullptr);
-  if (dpy == nullptr) {
-    return false;
-  }
-  const XWindow root = x->XDefaultRootWindow(dpy);
-  const XWindow found = x11_find_window(*x, dpy, root, title);
-  if (found == 0) {
-    x->XCloseDisplay(dpy);
     return false;
   }
 
-  const int screen = x->XDefaultScreen(dpy);
-  int wx = 0;
-  int wy = 0;
-  int ww = x->XDisplayWidth(dpy, screen);
-  int wh = x->XDisplayHeight(dpy, screen);
-  x11_work_area(*x, dpy, root, &wx, &wy, &ww, &wh);
-
-  int ft = 0;
-  int fb = 0;
-  x11_frame_top_bottom(*x, dpy, found, &ft, &fb);
-  XWindow geom_root = 0;
-  int gx = 0;
-  int gy = 0;
-  unsigned int gw = 0;
-  unsigned int gh = 0;
-  unsigned int border = 0;
-  unsigned int depth = 0;
-  if (x->XGetGeometry(dpy, found, &geom_root, &gx, &gy, &gw, &gh, &border, &depth) == 0) {
-    x->XCloseDisplay(dpy);
-    return false;
+ private:
+  xcb_atom_t atom(std::string_view name) {
+    xcb_generic_error_t* error = nullptr;
+    const auto request =
+        api_.intern_atom(connection_.get(), 1, static_cast<uint16_t>(name.size()), name.data());
+    const XcbReply<xcb_intern_atom_reply_t> reply{
+        api_.intern_atom_reply(connection_.get(), request, &error), std::free};
+    report_error(error);
+    return reply ? reply->atom : static_cast<xcb_atom_t>(XCB_ATOM_NONE);
   }
-  const int total_h = static_cast<int>(gh) + ft + fb;
-  int xpos = wx;
-  int ypos = wy;
-  if (corner == WindowCorner::kBottomLeft) {
-    ypos = wy + wh - total_h;
-    if (ypos < wy) {
-      ypos = wy;
+
+  XcbReply<xcb_get_property_reply_t> property(xcb_window_t window, xcb_atom_t name, xcb_atom_t type,
+                                              uint32_t limit) {
+    if (name == XCB_ATOM_NONE) {
+      return {nullptr, std::free};
     }
+    xcb_generic_error_t* error = nullptr;
+    const auto request = api_.get_property(connection_.get(), 0, window, name, type, 0, limit);
+    XcbReply<xcb_get_property_reply_t> reply{
+        api_.get_property_reply(connection_.get(), request, &error), std::free};
+    report_error(error);
+    return reply;
   }
-  x->XMoveWindow(dpy, found, xpos, ypos);
-  x->XFlush(dpy);
-  x->XCloseDisplay(dpy);
+
+  const uint32_t* window_words(const xcb_get_property_reply_t* reply, uint32_t count) const {
+    return reply && reply->format == 32 && reply->value_len == count
+               ? static_cast<const uint32_t*>(api_.get_property_value(reply))
+               : nullptr;
+  }
+
+  bool has_title(xcb_window_t window, xcb_atom_t title_atom, const std::string& title) {
+    const auto matches = [&](xcb_atom_t name) {
+      const auto reply = property(window, name, XCB_GET_PROPERTY_TYPE_ANY, 256);
+      return reply && reply->format == 8 && reply->bytes_after == 0 &&
+             std::string_view(static_cast<const char*>(api_.get_property_value(reply.get())),
+                              api_.get_property_value_length(reply.get())) == title;
+    };
+    return matches(title_atom) || matches(XCB_ATOM_WM_NAME);
+  }
+
+  bool move_to_corner(xcb_window_t window, WindowCorner corner) {
+    const auto area = work_area();
+    const auto extents = property(window, atom("_NET_FRAME_EXTENTS"), XCB_ATOM_CARDINAL, 4);
+    const auto* frame = window_words(extents.get(), 4);
+    xcb_generic_error_t* error = nullptr;
+    const auto request = api_.get_geometry(connection_.get(), window);
+    const XcbReply<xcb_get_geometry_reply_t> reply{
+        api_.get_geometry_reply(connection_.get(), request, &error), std::free};
+    report_error(error);
+    if (!reply) {
+      return false;
+    }
+    const int frame_height = frame ? static_cast<int>(frame[2] + frame[3]) : 0;
+    const auto y = corner == WindowCorner::kBottomLeft
+                       ? area.y + std::max(0, area.height - reply->height - frame_height)
+                       : area.y;
+    const std::array<uint32_t, 2> coordinates{static_cast<uint32_t>(area.x),
+                                              static_cast<uint32_t>(y)};
+    const auto configure = api_.configure_window_checked(
+        connection_.get(), window, XCB_CONFIG_WINDOW_X | XCB_CONFIG_WINDOW_Y, coordinates.data());
+    return report_error(api_.request_check(connection_.get(), configure));
+  }
+
+  bool report_error(xcb_generic_error_t* error) {
+    const XcbReply<xcb_generic_error_t> reply{error, std::free};
+    if (reply && reply->error_code != XCB_WINDOW && !warned_) {
+      HOLOSCAN_LOG_WARN("window_place: X11 request {} failed with error {}", reply->major_code,
+                        reply->error_code);
+      warned_ = true;
+    }
+    return !reply;
+  }
+
+  const XcbApi& api_ = xcb_api();
+  std::unique_ptr<xcb_connection_t, decltype(&::xcb_disconnect)> connection_;
+  xcb_screen_t* screen_ = nullptr;
+  bool warned_ = false;
+};
+
+inline bool desktop_work_area(int* width, int* height) {
+  if (width == nullptr || height == nullptr || std::getenv("DISPLAY") == nullptr) {
+    return false;
+  }
+  PlacementConnection connection;
+  if (!connection.ready()) {
+    return false;
+  }
+  const auto area = connection.work_area();
+  *width = area.width;
+  *height = area.height;
   return true;
 }
 
-// Work-area size for sizing a GLFW client. Falls back to the
-// display size when _NET_WORKAREA is missing. False if X11 /
-// DISPLAY is unavailable (caller keeps visualize_size).
-inline bool desktop_work_area(int* width, int* height) {
-  if (width == nullptr || height == nullptr) {
-    return false;
+inline void place_window(const std::string& title, WindowCorner corner) {
+  if (std::getenv("DISPLAY") == nullptr) {
+    HOLOSCAN_LOG_WARN("window_place: cannot move '{}': DISPLAY is unset", title);
+    return;
   }
-  const X11Api* x = x11();
-  if (x == nullptr || std::getenv("DISPLAY") == nullptr) {
-    return false;
+  PlacementConnection connection;
+  if (!connection.ready()) {
+    HOLOSCAN_LOG_WARN("window_place: cannot move '{}': X11 connection unavailable", title);
+    return;
   }
-  XDisplay* dpy = x->XOpenDisplay(nullptr);
-  if (dpy == nullptr) {
-    return false;
-  }
-  const XWindow root = x->XDefaultRootWindow(dpy);
-  const int screen = x->XDefaultScreen(dpy);
-  int ox = 0;
-  int oy = 0;
-  int ww = x->XDisplayWidth(dpy, screen);
-  int wh = x->XDisplayHeight(dpy, screen);
-  x11_work_area(*x, dpy, root, &ox, &oy, &ww, &wh);
-  x->XCloseDisplay(dpy);
-  if (ww <= 0 || wh <= 0) {
-    return false;
-  }
-  *width = ww;
-  *height = wh;
-  return true;
+  const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(1);
+  do {
+    if (connection.place(title, corner)) {
+      return;
+    }
+    std::this_thread::sleep_for(std::chrono::milliseconds(20));
+  } while (std::chrono::steady_clock::now() < deadline);
+  HOLOSCAN_LOG_WARN("window_place: no window titled '{}' after 1 s; left unmoved", title);
 }
+#else
+inline bool desktop_work_area(int*, int*) {
+  return false;
+}
+
+inline void place_window(const std::string& title, WindowCorner) {
+  HOLOSCAN_LOG_WARN("window_place: cannot move '{}': built without XCB headers", title);
+}
+#endif
 
 }  // namespace x11_place_detail
 
@@ -300,42 +253,7 @@ inline bool desktop_work_area(int* width, int* height) {
   return x11_place_detail::desktop_work_area(width, height);
 }
 
-inline void place_window(const std::string& title, x11_place_detail::WindowCorner corner) {
-  if (x11_place_detail::x11() == nullptr) {
-    HOLOSCAN_LOG_WARN(
-        "window_place: cannot move '{}': libX11.so.6 not loaded "
-        "(native Wayland without XWayland is a no-op)",
-        title);
-    return;
-  }
-  if (std::getenv("DISPLAY") == nullptr) {
-    HOLOSCAN_LOG_WARN("window_place: cannot move '{}': DISPLAY is unset", title);
-    return;
-  }
-  for (int i = 0; i < 50; ++i) {
-    if (x11_place_detail::try_place_x11(title, corner)) {
-      return;
-    }
-    std::this_thread::sleep_for(std::chrono::milliseconds(20));
-  }
-  HOLOSCAN_LOG_WARN(
-      "window_place: no window titled '{}' after 1 s; left unmoved "
-      "(Holoviz may suffix the title, or the window is not X11)",
-      title);
-}
-
-// Find `title` and move it to the bottom-left of the work area.
-// Retries briefly: Holoviz maps the GLFW window a tick after
-// start().
-inline void place_window_bottom_left(const std::string& title) {
-  place_window(title, x11_place_detail::WindowCorner::kBottomLeft);
-}
-
-inline void place_window_top_left(const std::string& title) {
-  place_window(title, x11_place_detail::WindowCorner::kTopLeft);
-}
-
-// Non-blocking: Holoviz's size callback runs on the GLFW thread.
+// The native window maps asynchronously. Keep placement off the graph thread.
 inline void spawn_place_window_bottom_left(const std::string& title) {
   static std::mutex mu;
   static bool started = false;
@@ -345,7 +263,7 @@ inline void spawn_place_window_bottom_left(const std::string& title) {
   }
   started = true;
   std::thread([title] {
-    place_window_bottom_left(title);
+    x11_place_detail::place_window(title, x11_place_detail::WindowCorner::kBottomLeft);
   }).detach();
 }
 
@@ -358,6 +276,6 @@ inline void spawn_place_window_top_left(const std::string& title) {
   }
   started = true;
   std::thread([title] {
-    place_window_top_left(title);
+    x11_place_detail::place_window(title, x11_place_detail::WindowCorner::kTopLeft);
   }).detach();
 }
